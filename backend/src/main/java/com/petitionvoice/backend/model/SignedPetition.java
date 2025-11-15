@@ -9,27 +9,21 @@ import java.util.Date;
 @Getter
 @Setter
 @Entity
-@IdClass(SignedPetitionId.class)
 public class SignedPetition {
 
     @Id
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", referencedColumnName = "id")
-    private User user;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Integer id;
 
-    @Id
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "petition_id", referencedColumnName = "id")
+    @JoinColumn(name = "id_petition", referencedColumnName = "id")
     private AddedPetition addedPetition;
+
+    private String email;
+    private String telephone;
+    private String first_name;
+    private String last_name;
 
     @Temporal(TemporalType.TIMESTAMP)
     private Date date_signed;
-
-    public SignedPetition() {}
-
-    public SignedPetition(User user, AddedPetition addedPetition, Date date_signed) {
-        this.user = user;
-        this.addedPetition = addedPetition;
-        this.date_signed = date_signed;
-    }
 }
