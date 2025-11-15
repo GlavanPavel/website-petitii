@@ -1,5 +1,6 @@
 package com.petitionvoice.backend.model;
 
+import com.petitionvoice.backend.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,17 +13,13 @@ public class User {
     @GeneratedValue(strategy= GenerationType.AUTO)
     private Integer id;
 
-    @Column(unique=true)
-    private String email;
-
-    @Column(nullable=true)
-    private String password_hash;
-
-    private String telephone;
-
     private String first_name;
 
     private String last_name;
 
-    private Integer role;
+    private Role role;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @PrimaryKeyJoinColumn
+    private UserDetails userDetails;
 }
