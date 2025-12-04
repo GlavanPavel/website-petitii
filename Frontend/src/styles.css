@@ -40,3 +40,11 @@ button:hover {
 button mat-icon {
     vertical-align: middle;
 }
+
+.green-button {
+    background-color: var(--important-text-color);
+}
+
+.green-button:hover {
+    background-color: rgb(129, 159, 39);
+}

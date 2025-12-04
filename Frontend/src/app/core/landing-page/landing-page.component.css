@@ -91,11 +91,6 @@
     margin: 0;
     min-width: 200px;
     justify-content: center;
-    background-color: var(--important-text-color);
-}
-
-.filter-buttons button:hover {
-    background-color: rgb(129, 159, 39);
 }
 
 @media (max-width: 480px) {

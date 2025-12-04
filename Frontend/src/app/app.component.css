@@ -1,22 +1,31 @@
 nav{
     position: sticky;
-    margin: 0 50px;
     padding: 20px 0;
     gap: 20px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-
-    background-color: white;
+    background-color: var(--section-color);
     color: var(--text-color);
 
     font-weight: bold;
 }
 
+nav div {
+    width: 50%;
+    margin: 0 25px;
+    display: flex;
+    gap: 10%;
+}
+
+nav>a {
+    margin-right: 25px;
+}
+
 nav a {
     text-decoration: none;
-    color: var(--text-color)
+    color: var(--text-color);
 }
 
 nav a:hover {
