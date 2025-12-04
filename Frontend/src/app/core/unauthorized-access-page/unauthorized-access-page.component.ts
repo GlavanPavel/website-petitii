@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-unauthorized-access-page',
-  imports: [],
+  standalone: false,
   templateUrl: './unauthorized-access-page.component.html',
   styleUrl: './unauthorized-access-page.component.css'
 })

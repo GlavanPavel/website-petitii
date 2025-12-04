@@ -1,0 +1,76 @@
+nav{
+    position: sticky;
+    margin: 0 50px;
+    padding: 20px 0;
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: white;
+    color: var(--text-color);
+
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color)
+}
+
+nav a:hover {
+    color: var(--important-text-color);
+}
+
+nav a.active {
+    color: var(--important-text-color);
+}
+
+#account {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+footer {
+    background-color: var(--section-color);
+    color: var(--not-important-text-color);
+    display: flex;
+    flex-direction: column;
+}
+
+footer>p {
+    text-align: center;
+    font-weight: bold;
+}
+
+footer img {
+    max-height: 200px;
+    max-width: 100%;
+}
+
+.footer-description {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 25px;
+}
+
+.footer-info {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.info p:first-child {
+    font-weight: bold;
+}
+
+footer p:last-child {
+    margin: 0px 0px 2px 0px;
+    text-align: center;
+}
