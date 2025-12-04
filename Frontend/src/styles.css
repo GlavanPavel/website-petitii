@@ -1,1 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+    --background-color: #ffffff;
+    --section-color: #f5f3f0;
+    --buttons-color: rgb(243, 127, 32);
+    --text-color: black;
+    --important-text-color: rgb(144, 174, 55);
+    --not-important-text-color: rgb(150, 150, 150);
+}
+html, body 
+{ 
+    margin: 0;
+    padding: 0; 
+}
+
+body {
+    font-family: Roboto, Arial, sans-serif
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    background-color: var(--buttons-color);
+    padding: 15px 20px;
+    border: none;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: medium;
+}
+
+button:hover {
+    cursor: pointer;
+    background-color: rgb(255, 115, 0);
+}
+
+button mat-icon {
+    vertical-align: middle;
+}
