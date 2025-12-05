@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.Collections;
 
+// un Adaptor de care avem nevoie fiindca User-ul e impartit in 2 tabele si avem nevoie de email in loc de username
 public class SecurityUser implements UserDetails {
     private final User user;
 

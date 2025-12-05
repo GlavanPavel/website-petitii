@@ -34,7 +34,12 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/accounts/login", "/api/accounts/register", "/docs", "/swagger-ui/*").permitAll()
+                        // rutele de auth
+                        .requestMatchers("/api/accounts/login", "/api/accounts/register").permitAll()
+                        // swagger
+                        .requestMatchers("/docs/**", "/swagger-ui/**", "/v3/api-docs*/**")
+                        .permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess

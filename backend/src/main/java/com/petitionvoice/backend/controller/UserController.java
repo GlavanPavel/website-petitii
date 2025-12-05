@@ -1,10 +1,8 @@
 package com.petitionvoice.backend.controller;
 
-import com.petitionvoice.backend.dto.User.LoginRequest;
-import com.petitionvoice.backend.dto.User.UserRegistrationRequest;
 import com.petitionvoice.backend.dto.User.UserResponse;
-import com.petitionvoice.backend.services.AuthenticationService;
 import com.petitionvoice.backend.services.UserService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping(path="/api/accounts")
+@SecurityRequirement(name = "authorization")
 public class UserController {
 
     private final UserService userService;
