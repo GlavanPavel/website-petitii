@@ -25,7 +25,6 @@ nav {
     gap:20px;
 }
 
-/* Stilizarea link-ului de Login (<a> din <nav>) pentru a arăta ca un cerc */
 nav a {
     /* Culoarea Accent: Portocaliu intens */
     background-color: var(--color-primary-green); 
@@ -47,7 +46,6 @@ nav a {
     font-weight: 600;
     font-size: 0.9rem; /* Ajustăm mărimea textului pentru a încăpea */
     
-    /* Adăugăm o mică umbră pentru a-l scoate în evidență */
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     
     transition: background-color 0.3s ease, transform 0.1s ease;
@@ -55,6 +53,6 @@ nav a {
 
 /* Efectul de hover pe link-ul de Login */
 nav a:hover {
-    background-color: #FF7043; /* Portocaliu puțin mai închis */
-    transform: translateY(-1px) scale(1.05); /* Efect de "ridicare" și mărire subtilă */
+    background-color: #FF7043; 
+    transform: translateY(-1px) scale(1.05); 
 }
