@@ -1,1 +1,35 @@
-<p>login-page works!</p>
+<div class="main-container" [class.right-panel-active]="modCurent === 'register'">
+  
+    <div class="form-container sign-up-container">
+        <form (submit)="submitFormular()">
+            <h1>Creează Cont</h1>
+            <input type="email" [(ngModel)]="email" name="registerEmail" placeholder="Email">
+            <input type="password" [(ngModel)]="parola" name="registerParola" placeholder="Parolă">
+            <button type="submit">Înregistrare</button>
+        </form>
+    </div>
+
+    <div class="form-container sign-in-container">
+        <form (submit)="submitFormular()">
+            <h1>Autentificare</h1>
+            <input type="email" [(ngModel)]="email" name="loginEmail" placeholder="Email">
+            <input type="password" [(ngModel)]="parola" name="loginParola" placeholder="Parolă">
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <div class="overlay-container">
+        <div class="overlay">
+            
+            <div class="overlay-panel overlay-left">
+                <button class="ghost" (click)="schimbaModul('login')">Login</button>
+            </div>
+            
+            <div class="overlay-panel overlay-right">
+                
+                <button class="ghost" (click)="schimbaModul('register')">Înregistrare</button>
+            </div>
+            
+        </div>
+    </div>
+</div>
