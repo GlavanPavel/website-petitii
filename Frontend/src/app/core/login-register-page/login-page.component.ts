@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-login-page',
   imports: [CommonModule, FormsModule],
+  standalone: false,
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css'
 

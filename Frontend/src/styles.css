@@ -1,58 +1,50 @@
+/* You can add global styles to this file, and also import other style files */
+
 :root {
-
-    --color-primary-green: #388E3C; 
-    --color-accent-orange: #FF9800; 
-    --color-text-light: #e6e1df;    
-    --color-background-light: #F1F8E9;
-    
+    --background-color: #ffffff;
+    --section-color: #f5f3f0;
+    --buttons-color: rgb(243, 127, 32);
+    --text-color: black;
+    --important-text-color: rgb(144, 174, 55);
+    --not-important-text-color: rgb(150, 150, 150);
 }
-
-
-h1{
-    text-align: center;
+html, body 
+{ 
+    margin: 0;
+    padding: 0; 
 }
-
 
 body {
-    background-color: var(--color-background-light);
-    margin: 0;
-    font-family: sans-serif; 
+    font-family: Roboto, Arial, sans-serif
 }
 
-nav {
-    display: flex;
-    justify-content: center;
-    gap:20px;
-}
-
-nav a {
-    /* Culoarea Accent: Portocaliu intens */
-    background-color: var(--color-primary-green); 
-    color: var(--color-text-light); /* Text alb pe portocaliu */
-    
-    display: flex; 
-    
-    width: 200px;  
-    height: 80px; 
-    
-    /* Centrare perfectă a textului în cerc */
-    justify-content: center;
+button {
+    display: inline-flex;
     align-items: center;
-    
-    /* Aici facem forma circulară */
-    border-radius: 50%; /* Face colțurile complet rotunde */
-    
-    text-decoration: none; /* Fără subliniere */
-    font-weight: 600;
-    font-size: 0.9rem; /* Ajustăm mărimea textului pentru a încăpea */
-    
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    
-    transition: background-color 0.3s ease, transform 0.1s ease;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    background-color: var(--buttons-color);
+    padding: 15px 20px;
+    border: none;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: medium;
 }
 
-/* Efectul de hover pe link-ul de Login */
-nav a:hover {
-    background-color: #FF7043; 
-    transform: translateY(-1px) scale(1.05); 
+button:hover {
+    cursor: pointer;
+    background-color: rgb(255, 115, 0);
+}
+
+button mat-icon {
+    vertical-align: middle;
+}
+
+.green-button {
+    background-color: var(--important-text-color);
+}
+
+.green-button:hover {
+    background-color: rgb(129, 159, 39);
 }

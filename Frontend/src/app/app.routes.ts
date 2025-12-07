@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
+import { LandingPageComponent } from './core/landing-page/landing-page.component';
+import { ViewPetitionsPageComponent } from './core/view-petitions-page/view-petitions-page.component';
+import { AboutUsPageComponent } from './core/about-us-page/about-us-page.component';
 import { LoginPageComponent } from './core/login-register-page/login-page.component';
 
-export const routes: Routes = [
-    {
-    path: 'login',
-     component: LoginPageComponent
-    }
-];
+export const routes: Routes = [{ path: 'home', component: LandingPageComponent }, 
+                                { path: '', component: LandingPageComponent },
+                                {path: 'petitions', component: ViewPetitionsPageComponent },
+                                {path: 'about-us', component: AboutUsPageComponent },
+                                {path: 'login', component: LoginPageComponent }];
