@@ -3,5 +3,8 @@ package com.petitionvoice.backend.repository;
 import com.petitionvoice.backend.model.User;
 import org.springframework.data.repository.CrudRepository;
 
+import java.util.Optional;
+
 public interface UserRepository extends CrudRepository<User, Integer> {
+    Optional<User> findByUserDetails_Email(String email);
 }

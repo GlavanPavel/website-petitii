@@ -1,5 +1,6 @@
-package com.petitionvoice.backend.service;
+package com.petitionvoice.backend.services;
 
+import com.petitionvoice.backend.dto.User.LoginRequest;
 import com.petitionvoice.backend.dto.User.UserDetailsResponse;
 import com.petitionvoice.backend.dto.User.UserResponse;
 import com.petitionvoice.backend.enums.Role;
@@ -17,38 +18,9 @@ import java.util.stream.StreamSupport;
 @Service
 public class UserService {
     private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
 
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
-
-    public UserResponse registerUser(UserRegistrationRequest request) {
-        User user = new User();
-        UserDetails userDetails = new UserDetails();
-
-        user.setFirst_name(request.getFirstName());
-        user.setLast_name(request.getLastName());
-
-        userDetails.setEmail(request.getEmail());
-        userDetails.setTelephone(request.getTelephone());
-
-        if (request.getPassword() != null && !request.getPassword().isEmpty()) {
-            userDetails.setPassword_hash(passwordEncoder.encode(request.getPassword()));
-            user.setRole(Role.REGISTERED_USER);
-        } else {
-            userDetails.setPassword_hash(null);
-            user.setRole(Role.GUEST_USER);
-        }
-
-        // link intre cele 2 entitati
-        user.setUserDetails(userDetails);
-        userDetails.setUser(user);
-
-        User savedUser = userRepository.save(user);
-        // CascadeType.ALL va salva UserDetails automat
-        return convertToUserResponse(savedUser);
     }
 
     public List<UserResponse> getAllUsers() {
@@ -57,9 +29,23 @@ public class UserService {
                 .collect(Collectors.toList());
     }
 
+    public UserResponse getUserById(Integer id) {
+        return userRepository.findById(id)
+                .map(this::convertToUserResponse)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+    }
+
+    public void deleteUser(Integer id) {
+        if (!userRepository.existsById(id)) {
+            throw new RuntimeException("User not found with id: " + id);
+        }
+        userRepository.deleteById(id);
+    }
+
     public void deleteAllUsers() {
         userRepository.deleteAll();
     }
+
 
     private UserResponse convertToUserResponse(User user) {
         // create and set UserDetails DTO
