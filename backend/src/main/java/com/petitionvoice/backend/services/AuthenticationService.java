@@ -2,10 +2,13 @@ package com.petitionvoice.backend.services;
 
 import com.petitionvoice.backend.dto.User.LoginRequest;
 import com.petitionvoice.backend.dto.User.UserRegistrationRequest;
+import com.petitionvoice.backend.dto.User.UserResponse;
 import com.petitionvoice.backend.enums.Role;
+import com.petitionvoice.backend.mapper.UserMapper;
 import com.petitionvoice.backend.model.User;
 import com.petitionvoice.backend.model.UserDetails;
 import com.petitionvoice.backend.repository.UserRepository;
+import com.petitionvoice.backend.security.SecurityUser;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,19 +21,25 @@ public class AuthenticationService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
+    private final UserMapper userMapper;
 
     public AuthenticationService(
             UserRepository userRepository,
             AuthenticationManager authenticationManager,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService,
+            UserMapper userMapper
     ) {
         this.authenticationManager = authenticationManager;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+        this.userMapper = userMapper;
     }
 
     @Transactional
-    public User register(UserRegistrationRequest input) {
+    public UserResponse register(UserRegistrationRequest input) {
         User user = new User();
         UserDetails userDetails = new UserDetails();
 
@@ -39,7 +48,6 @@ public class AuthenticationService {
 
         userDetails.setEmail(input.getEmail());
         userDetails.setTelephone(input.getTelephone());
-
         userDetails.setPassword_hash(passwordEncoder.encode(input.getPassword()));
 
         user.setRole(Role.REGISTERED_USER);
@@ -47,10 +55,12 @@ public class AuthenticationService {
         user.setUserDetails(userDetails);
         userDetails.setUser(user);
 
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+
+        return userMapper.toUserResponse(savedUser);
     }
 
-    public User login(LoginRequest input) {
+    public String login(LoginRequest input) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         input.getEmail(),
@@ -58,7 +68,10 @@ public class AuthenticationService {
                 )
         );
 
-        return userRepository.findByUserDetails_Email(input.getEmail())
+        User authenticatedUser = userRepository.findByUserDetails_Email(input.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
+        SecurityUser securityUser = new SecurityUser(authenticatedUser);
+        return jwtService.generateToken(securityUser);
     }
 }
