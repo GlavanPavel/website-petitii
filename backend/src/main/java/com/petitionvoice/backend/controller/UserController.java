@@ -1,48 +1,48 @@
 package com.petitionvoice.backend.controller;
 
-import com.petitionvoice.backend.dto.User.UserResponse;
-import com.petitionvoice.backend.services.UserService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.util.Map;
 
 @RestController
-@RequestMapping(path="/api/accounts")
+@RequestMapping("/api/users")
 @SecurityRequirement(name = "authorization")
 public class UserController {
-
-    private final UserService userService;
-
-    public UserController(UserService userService) {
-        this.userService = userService;
+    @GetMapping("/details")
+    public ResponseEntity<String> getUserDetails() {
+        // TODO: Implement logic to get current user details
+        return ResponseEntity.ok("Endpoint skeleton for: Get User Details");
     }
 
-    @GetMapping(path="/{id}")
-    public ResponseEntity<UserResponse> getUserById(@PathVariable Integer id) {
-        UserResponse user = userService.getUserById(id);
-        return new ResponseEntity<>(user, HttpStatus.OK);
+    @GetMapping("/{id}/signed-petitions")
+    public ResponseEntity<String> getSignedPetitions(@PathVariable Integer id) {
+        // TODO: Return list of signed petitions
+        return ResponseEntity.ok("Endpoint skeleton for: Signed Petitions for user " + id);
     }
 
-    // get all users
-    @GetMapping
-    public ResponseEntity<List<UserResponse>> getAllUsers() {
-        return new ResponseEntity<>(userService.getAllUsers(), HttpStatus.OK);
+    @GetMapping("/{id}/submitted-petitions")
+    public ResponseEntity<String> getSubmittedPetitions(@PathVariable Integer id) {
+        // TODO: Return list of submitted petitions
+        return ResponseEntity.ok("Endpoint skeleton for: Submitted Petitions for user " + id);
     }
 
-    @DeleteMapping(path="/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable Integer id) {
-        userService.deleteUser(id);
-        return new ResponseEntity<>("Account deleted successfully", HttpStatus.OK);
+    @GetMapping("/{id}/statistics")
+    public ResponseEntity<String> getUserStatistics(@PathVariable Integer id) {
+        // TODO: Return user statistics object
+        return ResponseEntity.ok("Endpoint skeleton for: User Statistics for user " + id);
     }
 
-    // i hope this function will be deleted in the future
-    // delete all users
-    @DeleteMapping(path="/all")
-    public ResponseEntity<String> deleteAllUsers() {
-        userService.deleteAllUsers();
-        return new ResponseEntity<>("All users have been deleted.", HttpStatus.OK);
+    @PostMapping("/generate-confirmation-code")
+    public ResponseEntity<String> generateConfirmationCode(@RequestBody Map<String, Object> payload) {
+        // TODO: Generate code and send email. Payload should contain email.
+        return ResponseEntity.ok("Endpoint skeleton for: Generate Confirmation Code");
+    }
+
+    @PostMapping("/verify-confirmation-code")
+    public ResponseEntity<String> verifyConfirmationCode(@RequestBody Map<String, Object> payload) {
+        // TODO: Verify code. Payload should contain email and code.
+        return ResponseEntity.ok("Endpoint skeleton for: Verify Confirmation Code");
     }
 }
