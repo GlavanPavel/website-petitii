@@ -4,6 +4,7 @@ import com.petitionvoice.backend.dto.User.LoginRequest;
 import com.petitionvoice.backend.dto.User.UserRegistrationRequest;
 import com.petitionvoice.backend.dto.User.UserResponse;
 import com.petitionvoice.backend.services.AuthenticationService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,14 +23,18 @@ public class AuthenticationController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> register(@RequestBody UserRegistrationRequest registerUserDto) {
+    public ResponseEntity<UserResponse> register(
+            @Valid @RequestBody UserRegistrationRequest registerUserDto
+    ) {
         UserResponse response = authenticationService.register(registerUserDto);
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> authenticate(@RequestBody LoginRequest loginUserDto) {
+    public ResponseEntity<String> authenticate(
+            @Valid @RequestBody LoginRequest loginUserDto
+    ) {
         String jwtToken = authenticationService.login(loginUserDto);
 
         return ResponseEntity.ok(jwtToken);
