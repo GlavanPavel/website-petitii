@@ -48,3 +48,22 @@ button mat-icon {
 .green-button:hover {
     background-color: rgb(129, 159, 39);
 }
+
+.title {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.title p {
+    color: var(--not-important-text-color);
+}
+
+.title h1 {
+    text-shadow: 2px 2px 4px #919090;
+    text-align: center;
+}
+
+.category-list button:hover{
+    background-color: rgba(144, 174, 55, 0.15);
+    border-radius: 9px;
+}

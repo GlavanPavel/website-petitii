@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { LandingPageComponent } from './landing-page/landing-page.component';
 import { ViewPetitionsPageComponent } from './view-petitions-page/view-petitions-page.component';
 import { SharedModule } from '../shared/shared.module';
+import { MatChipsModule } from '@angular/material/chips';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { SharedModule } from '../shared/shared.module';
     RouterModule,
     MatIconModule,
     MatButtonModule,
-    SharedModule
+    SharedModule,
+    MatChipsModule
   ]
 })
 export class CoreModule { }

@@ -1,1 +1,58 @@
-<p>view-petitions-page works!</p>
+<div class="petitions-page">
+   <div class="title">
+        <h1>PETITIONS</h1>
+        <p>Your voice can make a difference.</p>
+    </div>
+
+    <img src="/img/hands.png" alt="View Petitions Page Image">
+    <div class="petitions-section">
+        <p>Browse active petitions and discover causes from various categories.</p>
+        <p>Use search and filters to find petitions that match your interests.</p>
+        <button>
+        Start Your Own Petition
+        <mat-icon class="material-symbols-outlined">chevron_right</mat-icon>
+    </button>
+    </div>
+
+    <div class="search-filter-category">
+        <div class="search-and-filter">
+            <input type="text" id="search-input" name="search-input" placeholder="Search petitions...">
+            <div class="filter-select">
+                <select name="filters" id="filters">
+                    <option value="order-by">Order by</option>
+                    <option value="recently-added">Recently Added</option>
+                    <option value="trending">Trending</option>
+                    <option value="near-goal">Near Goal</option>
+                    <option value="least-signed">Least Signed</option>
+                </select>
+            </div>
+        </div>
+        <div class="category-list">
+            <mat-chip-listbox aria-label="Petition categories" multiple>
+                <mat-chip-option value="animals">Animals</mat-chip-option>
+                <mat-chip-option value="human-rights">Human Rights</mat-chip-option>
+                <mat-chip-option value="environment">Environment</mat-chip-option>
+                <mat-chip-option value="education">Education</mat-chip-option>
+                <mat-chip-option value="healthcare">Healthcare</mat-chip-option>
+                <mat-chip-option value="culture">Culture</mat-chip-option>
+            </mat-chip-listbox>
+        </div>
+    </div>
+
+    <div class="petitions">
+        <app-petition-cards-section></app-petition-cards-section>
+        <app-petition-cards-section></app-petition-cards-section>
+        <app-petition-cards-section></app-petition-cards-section>
+        <app-petition-cards-section></app-petition-cards-section>
+        <app-petition-cards-section></app-petition-cards-section>
+    </div>
+
+    <div class="pagination">
+        <button class="prev-page" disabled>&lt;</button>
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button class="next-page">&gt;</button>
+    </div>
+</div>

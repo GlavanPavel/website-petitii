@@ -16,7 +16,7 @@ import { MatIconModule } from "@angular/material/icon";
     CoreModule,
     RouterModule.forRoot(routes),
     MatIcon,
-    MatIconModule
+    MatIconModule,
 ],
   bootstrap: [AppComponent]
 })
