@@ -31,15 +31,6 @@
     background-color: var(--section-color);
 }
 
-.our-title {
-    text-align: center;
-    margin: 40px 0;
-}
-
-.our-title p {
-    color: var(--not-important-text-color);
-}
-
 .our-mission-points {
     display: flex;
     flex-direction: row;
