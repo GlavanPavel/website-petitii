@@ -1,6 +1,7 @@
 package com.petitionvoice.backend.dto.Petition;
 
-import jakarta.validation.constraints.NotBlank;
+import com.petitionvoice.backend.enums.PetitionState;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,10 +10,9 @@ import lombok.Setter;
 @Setter
 public class PetitionFeedbackRequest {
 
-    @NotBlank(message = "State is required (APPROVED, REJECTED)")
-    private String state;
+    @NotNull(message = "State is required")
+    private PetitionState state;
 
-    @NotBlank(message = "Feedback is required")
     @Size(min = 5, message = "Feedback must be explicit (at least 5 characters)")
     private String feedback;
 }
