@@ -1,0 +1,212 @@
+package com.petitionvoice.backend.services;
+
+import com.petitionvoice.backend.dto.Petition.*;
+import com.petitionvoice.backend.enums.PetitionState;
+import com.petitionvoice.backend.mapper.PetitionMapper;
+import com.petitionvoice.backend.model.AddedPetition;
+import com.petitionvoice.backend.model.SignedPetition;
+import com.petitionvoice.backend.model.User;
+import com.petitionvoice.backend.repository.PetitionRepository;
+import com.petitionvoice.backend.repository.SignatureRepository;
+import com.petitionvoice.backend.repository.UserRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class PetitionService {
+
+    private final PetitionRepository petitionRepository;
+    private final SignatureRepository signatureRepository;
+    private final UserRepository userRepository;
+    private final PetitionMapper petitionMapper;
+
+    public PetitionService(
+            PetitionRepository petitionRepository,
+            SignatureRepository signatureRepository,
+            UserRepository userRepository,
+            PetitionMapper petitionMapper
+    ) {
+        this.petitionRepository = petitionRepository;
+        this.signatureRepository = signatureRepository;
+        this.userRepository = userRepository;
+        this.petitionMapper = petitionMapper;
+    }
+
+    public List<PetitionResponse> getAllPetitions(String keyword, String category) {
+        List<AddedPetition> allPetitions = petitionRepository.findAll();
+
+        return allPetitions.stream()
+                .filter(p -> {
+                    // filtrarea dupa categorie
+                    if (category != null && !category.isEmpty()) {
+                        return p.getCategory().equalsIgnoreCase(category);
+                    }
+                    return true;
+                })
+                .filter(p -> {
+                    // filtrare dupa keyword (titlu, descriere)
+                    if (keyword != null && !keyword.isEmpty()) {
+                        String lowerKey = keyword.toLowerCase();
+                        boolean matchesTitle = p.getTitle() != null && p.getTitle().toLowerCase().contains(lowerKey);
+                        boolean matchesDesc = p.getDescription() != null && p.getDescription().toLowerCase().contains(lowerKey);
+                        return matchesTitle || matchesDesc;
+                    }
+                    return true;
+                })
+                .map(petitionMapper::toPetitionResponse)
+                .collect(Collectors.toList());
+    }
+
+    public PetitionResponse getPetitionById(Integer id) {
+        AddedPetition petition = petitionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Petition not found with id: " + id));
+        return petitionMapper.toPetitionResponse(petition);
+    }
+
+    public List<String> getSignatures(Integer petitionId) {
+        return signatureRepository.findAllByAddedPetitionId(petitionId)
+                .stream()
+                .map(sig -> sig.getFirst_name() + " " + sig.getLast_name())
+                .collect(Collectors.toList());
+    }
+
+    public String getStatistics(Integer petitionId) {
+        AddedPetition petition = petitionRepository.findById(petitionId)
+                .orElseThrow(() -> new RuntimeException("Petition not found"));
+
+        double progress = 0;
+        if (petition.getGoal() != null && petition.getGoal() > 0) {
+            progress = ((double) petition.getCount() / petition.getGoal()) * 100;
+        }
+        return String.format("Progress: %.2f%% (%d/%d signatures)", progress, petition.getCount(), petition.getGoal());
+    }
+
+    @Transactional
+    public PetitionResponse createPetition(PetitionCreateRequest request) {
+        User currentUser = getCurrentUser();
+        if (currentUser == null) {
+            throw new RuntimeException("You must be logged in to create a petition.");
+        }
+
+        AddedPetition petition = new AddedPetition();
+        petition.setTitle(request.getTitle());
+        petition.setCategory(request.getCategory());
+        petition.setDescription(request.getDescription());
+        petition.setGoal(request.getGoal());
+        petition.setExpiration_date(request.getExpirationDate());
+
+        petition.setCreation_date(new Date());
+        petition.setState(PetitionState.PENDING);
+        petition.setCount(0);
+        petition.setCreator(currentUser);
+
+        AddedPetition savedPetition = petitionRepository.save(petition);
+        return petitionMapper.toPetitionResponse(savedPetition);
+    }
+
+    @Transactional
+    public void signPetition(Integer petitionId, GuestSignatureRequest guestData) {
+        AddedPetition petition = petitionRepository.findById(petitionId)
+                .orElseThrow(() -> new RuntimeException("Petition not found"));
+
+        String email, firstName, lastName, telephone;
+
+        User currentUser = getCurrentUser();
+
+        if (currentUser != null) {
+            email = currentUser.getUserDetails().getEmail();
+            firstName = currentUser.getFirst_name();
+            lastName = currentUser.getLast_name();
+            telephone = currentUser.getUserDetails().getTelephone();
+        } else {
+            // guest user, datele se iau din formular
+            email = guestData.getEmail();
+            firstName = guestData.getFirstName();
+            lastName = guestData.getLastName();
+            telephone = guestData.getTelephone();
+        }
+
+        // verifica daca utilizatorul a mai semnat petitia
+        if (signatureRepository.existsByAddedPetitionIdAndEmail(petitionId, email)) {
+            throw new RuntimeException("This email has already signed this petition!");
+        }
+
+        SignedPetition signature = new SignedPetition();
+        signature.setAddedPetition(petition);
+        signature.setEmail(email);
+        signature.setFirst_name(firstName);
+        signature.setLast_name(lastName);
+        signature.setTelephone(telephone);
+        signature.setDate_signed(new Date());
+
+        signatureRepository.save(signature);
+
+        if (petition.getCount() == null) petition.setCount(0);
+        petition.setCount(petition.getCount() + 1);
+        petitionRepository.save(petition);
+    }
+
+    @Transactional
+    public void giveFeedback(Integer petitionId, PetitionFeedbackRequest request) {
+        AddedPetition petition = petitionRepository.findById(petitionId)
+                .orElseThrow(() -> new RuntimeException("Petition not found"));
+
+        petition.setState(request.getState());
+        petition.setFeedback(request.getFeedback());
+
+        petitionRepository.save(petition);
+    }
+
+    @Transactional
+    public PetitionResponse updatePetition(Integer petitionId, PetitionUpdateRequest request) {
+        AddedPetition petition = petitionRepository.findById(petitionId)
+                .orElseThrow(() -> new RuntimeException("Petition not found"));
+
+        if (request.getTitle() != null) petition.setTitle(request.getTitle());
+        if (request.getDescription() != null) petition.setDescription(request.getDescription());
+        if (request.getGoal() != null) petition.setGoal(request.getGoal());
+        if (request.getExpirationDate() != null) petition.setExpiration_date(request.getExpirationDate());
+
+        AddedPetition updatedPetition = petitionRepository.save(petition);
+        return petitionMapper.toPetitionResponse(updatedPetition);
+    }
+
+    @Transactional
+    public void deletePetition(Integer id) {
+        if (!petitionRepository.existsById(id)) {
+            throw new RuntimeException("Petition not found with id: " + id);
+        }
+        petitionRepository.deleteById(id);
+    }
+
+    // extrage user-ul curent pe baza la jwt
+    private User getCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication != null && authentication.isAuthenticated()
+                && !authentication.getPrincipal().equals("anonymousUser")) {
+
+            String principal = authentication.getName();
+
+            try {
+                // daca e id
+                if (principal.matches("\\d+")) {
+                    return userRepository.findById(Integer.parseInt(principal)).orElse(null);
+                }
+                // daca e email
+                else {
+                    return userRepository.findByUserDetails_Email(principal).orElse(null);
+                }
+            } catch (Exception e) {
+                return null;
+            }
+        }
+        return null; // e guest user
+    }
+}

@@ -1,5 +1,6 @@
 package com.petitionvoice.backend.dto.Petition;
 
+import com.petitionvoice.backend.enums.PetitionState;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,7 +13,7 @@ public class PetitionResponse {
     private String title;
     private String category;
     private String description;
-    private String state;
+    private PetitionState state;
     private Integer goal;
     private Integer currentSignatures;
     private Date creationDate;
