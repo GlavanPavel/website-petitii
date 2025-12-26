@@ -9,7 +9,7 @@ import { AuthGuard } from './services/guards/auth.guard';
 export const routes: Routes = [
     { path: 'home', component: LandingPageComponent }, 
     { path: '', component: LandingPageComponent },
-    { path: 'petitions', component: ViewPetitionsPageComponent},
+    { path: 'petitions', component: ViewPetitionsPageComponent },
     { path: 'about-us', component: AboutUsPageComponent },
     { path: 'login', component: LoginPageComponent },
     // rute protejate

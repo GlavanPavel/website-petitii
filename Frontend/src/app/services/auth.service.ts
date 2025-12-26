@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { LoginRequest, RegisterRequest } from './models/auth.model';
-
+import { jwtDecode } from 'jwt-decode';
 
 @Injectable({
   providedIn: 'root'
@@ -42,10 +42,37 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return this.hasToken();
+    const token = this.getToken();
+    if (!token) {
+      return false;
+    }
+
+    if (this.isTokenExpired(token)) {
+      // daca a expirat, delogam user-ul
+      this.logout();
+      return false;
+    }
+
+    return true;
   }
 
   private hasToken(): boolean {
     return !!localStorage.getItem(this.tokenKey);
   }
+
+  private isTokenExpired(token: string): boolean {
+    try {
+      const decoded: any = jwtDecode(token);
+      
+      if (!decoded.exp) return true;
+
+      const expirationDate = decoded.exp * 1000;
+      const now = Date.now();
+
+      return now > expirationDate;
+    } catch (e) {
+      return true;
+    }
+  }
+
 }
