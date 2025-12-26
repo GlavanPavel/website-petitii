@@ -3,8 +3,8 @@
     <div class="form-container sign-up-container">
         <form (submit)="submitFormular()">
             <h1>Creează Cont</h1>
-            <input type="email" [(ngModel)]="email" name="registerEmail" placeholder="Email">
-            <input type="password" [(ngModel)]="parola" name="registerParola" placeholder="Parolă">
+            <input type="email" [(ngModel)]="registerData.email" name="registerEmail" placeholder="Email">
+            <input type="password" [(ngModel)]="registerData.password" name="registerParola" placeholder="Parolă">
             <button type="submit">Înregistrare</button>
         </form>
     </div>
@@ -12,8 +12,8 @@
     <div class="form-container sign-in-container">
         <form (submit)="submitFormular()">
             <h1>Autentificare</h1>
-            <input type="email" [(ngModel)]="email" name="loginEmail" placeholder="Email">
-            <input type="password" [(ngModel)]="parola" name="loginParola" placeholder="Parolă">
+            <input type="email" [(ngModel)]="loginData.email" name="loginEmail" placeholder="Email">
+            <input type="password" [(ngModel)]="loginData.password" name="loginParola" placeholder="Parolă">
             <button type="submit">Login</button>
         </form>
     </div>

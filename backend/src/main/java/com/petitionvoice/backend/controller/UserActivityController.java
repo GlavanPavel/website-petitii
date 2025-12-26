@@ -49,7 +49,7 @@ public class UserActivityController {
     @PostMapping("/generate-confirmation-code")
     public ResponseEntity<String> generateConfirmationCode(@Valid @RequestBody ConfirmationCodeRequest request) {
         userActivityService.generateVerificationCode(request.getEmail());
-        return ResponseEntity.ok("Confirmation code generated (check console).");
+        return ResponseEntity.ok("Confirmation code generated");
     }
 
     @PostMapping("/verify-confirmation-code")
