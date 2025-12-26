@@ -3,9 +3,15 @@ import { LandingPageComponent } from './core/landing-page/landing-page.component
 import { ViewPetitionsPageComponent } from './core/view-petitions-page/view-petitions-page.component';
 import { AboutUsPageComponent } from './core/about-us-page/about-us-page.component';
 import { LoginPageComponent } from './core/login-register-page/login-page.component';
+import { CreatePetitionPageComponent } from './core/create-petition-page/create-petition-page.component';
+import { AuthGuard } from './services/guards/auth.guard';
 
-export const routes: Routes = [{ path: 'home', component: LandingPageComponent }, 
-                                { path: '', component: LandingPageComponent },
-                                {path: 'petitions', component: ViewPetitionsPageComponent },
-                                {path: 'about-us', component: AboutUsPageComponent },
-                                {path: 'login', component: LoginPageComponent }];
+export const routes: Routes = [
+    { path: 'home', component: LandingPageComponent }, 
+    { path: '', component: LandingPageComponent },
+    { path: 'petitions', component: ViewPetitionsPageComponent},
+    { path: 'about-us', component: AboutUsPageComponent },
+    { path: 'login', component: LoginPageComponent },
+    // rute protejate
+    { path: 'create-petition', component: CreatePetitionPageComponent, canActivate: [AuthGuard]}
+];
