@@ -11,3 +11,15 @@ public class BackendApplication {
     }
 
 }
+
+/*
+          *
+         / \
+        /  *\
+       / *   \
+      /    0  \
+     /  *    * \
+    /__0_____*__\
+         | |
+    Merry Christmas!
+*/

@@ -1,0 +1,87 @@
+package com.petitionvoice.backend.controller;
+
+import com.petitionvoice.backend.dto.Petition.*;
+import com.petitionvoice.backend.services.PetitionService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RequestMapping("/api/petitions")
+@RestController
+@SecurityRequirement(name = "authorization")
+public class PetitionController {
+
+    private final PetitionService petitionService;
+
+    public PetitionController(PetitionService petitionService) {
+        this.petitionService = petitionService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PetitionResponse>> getAllPetitions(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String category
+    ) {
+        return ResponseEntity.ok(petitionService.getAllPetitions(keyword, category));
+    }
+
+    @GetMapping("/{id}/details")
+    public ResponseEntity<PetitionResponse> getPetitionDetails(@PathVariable Integer id) {
+        return ResponseEntity.ok(petitionService.getPetitionById(id));
+    }
+
+    @GetMapping("/{id}/signatures")
+    public ResponseEntity<List<String>> getPetitionSignatures(@PathVariable Integer id) {
+        return ResponseEntity.ok(petitionService.getSignatures(id));
+    }
+
+    @GetMapping("/{id}/statistics")
+    public ResponseEntity<String> getPetitionStatistics(@PathVariable Integer id) {
+        return ResponseEntity.ok(petitionService.getStatistics(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<PetitionResponse> createPetition(
+            @Valid @RequestBody PetitionCreateRequest payload
+    ) {
+        PetitionResponse response = petitionService.createPetition(payload);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/{id}/signatures")
+    public ResponseEntity<String> signPetition(
+            @PathVariable Integer id,
+            @Valid @RequestBody GuestSignatureRequest payload
+    ) {
+        petitionService.signPetition(id, payload);
+        return ResponseEntity.ok("Signature added successfully");
+    }
+
+    @PostMapping("/{id}/feedback")
+    public ResponseEntity<String> giveFeedback(
+            @PathVariable Integer id,
+            @Valid @RequestBody PetitionFeedbackRequest payload
+    ) {
+        petitionService.giveFeedback(id, payload);
+        return ResponseEntity.ok("Feedback submitted");
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PetitionResponse> updatePetition(
+            @PathVariable Integer id,
+            @Valid @RequestBody PetitionUpdateRequest payload
+    ) {
+        PetitionResponse response = petitionService.updatePetition(id, payload);
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletePetition(@PathVariable Integer id) {
+        petitionService.deletePetition(id);
+        return ResponseEntity.ok("Petition deleted successfully");
+    }
+}
