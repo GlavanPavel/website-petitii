@@ -5,6 +5,7 @@ import { AboutUsPageComponent } from './core/about-us-page/about-us-page.compone
 import { LoginPageComponent } from './core/login-register-page/login-page.component';
 import { CreatePetitionPageComponent } from './core/create-petition-page/create-petition-page.component';
 import { AuthGuard } from './services/guards/auth.guard';
+import { UnauthorizedAccessPageComponent } from './core/unauthorized-access-page/unauthorized-access-page.component';
 
 export const routes: Routes = [
     { path: 'home', component: LandingPageComponent }, 
@@ -13,5 +14,6 @@ export const routes: Routes = [
     { path: 'about-us', component: AboutUsPageComponent },
     { path: 'login', component: LoginPageComponent },
     // rute protejate
-    { path: 'create-petition', component: CreatePetitionPageComponent, canActivate: [AuthGuard]}
+    { path: 'create-petition', component: CreatePetitionPageComponent, canActivate: [AuthGuard]},
+    { path: 'unauthorized-access', component: UnauthorizedAccessPageComponent}
 ];
