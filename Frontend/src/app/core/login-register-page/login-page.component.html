@@ -2,18 +2,21 @@
   
     <div class="form-container sign-up-container">
         <form (submit)="submitFormular()">
-            <h1>Creează Cont</h1>
-            <input type="email" [(ngModel)]="email" name="registerEmail" placeholder="Email">
-            <input type="password" [(ngModel)]="parola" name="registerParola" placeholder="Parolă">
-            <button type="submit">Înregistrare</button>
+            <h1>Sign up</h1>
+            <input type="email" [(ngModel)]="registerData.email" name="registerEmail" placeholder="Email">
+            <input type="password" [(ngModel)]="registerData.password" name="registerParola" placeholder="Parolă">
+            <input type="text" [(ngModel)]="registerData.lastName" name="registerLastName" placeholder="First Name">
+            <input type="text" [(ngModel)]="registerData.firstName" name="registerFirstName" placeholder="Last Name">
+            <input type="tel" [(ngModel)]="registerData.telephone" name="registerTelephone" placeholder="Phone">
+            <button type="submit">Create Account</button>
         </form>
     </div>
 
     <div class="form-container sign-in-container">
         <form (submit)="submitFormular()">
-            <h1>Autentificare</h1>
-            <input type="email" [(ngModel)]="email" name="loginEmail" placeholder="Email">
-            <input type="password" [(ngModel)]="parola" name="loginParola" placeholder="Parolă">
+            <h1>Sign in</h1>
+            <input type="email" [(ngModel)]="loginData.email" name="loginEmail" placeholder="Email">
+            <input type="password" [(ngModel)]="loginData.password" name="loginParola" placeholder="Password">
             <button type="submit">Login</button>
         </form>
     </div>
@@ -27,7 +30,7 @@
             
             <div class="overlay-panel overlay-right">
                 
-                <button class="ghost" (click)="schimbaModul('register')">Înregistrare</button>
+                <button class="ghost" (click)="schimbaModul('register')">Create Account</button>
             </div>
             
         </div>

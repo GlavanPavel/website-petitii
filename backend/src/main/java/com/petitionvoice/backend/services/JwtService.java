@@ -1,5 +1,6 @@
 package com.petitionvoice.backend.services;
 
+import com.petitionvoice.backend.security.SecurityUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -36,7 +37,15 @@ public class JwtService {
     }
 
     public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
-        return buildToken(extraClaims, userDetails, jwtExpiration);
+        String subject;
+
+        if (userDetails instanceof SecurityUser) {
+            subject = String.valueOf(((SecurityUser) userDetails).getId());
+        } else {
+            subject = userDetails.getUsername();
+        }
+
+        return buildToken(extraClaims, subject, jwtExpiration);
     }
 
     public long getExpirationTime() {
@@ -45,13 +54,13 @@ public class JwtService {
 
     private String buildToken(
             Map<String, Object> extraClaims,
-            UserDetails userDetails,
+            String subject,
             long expiration
     ) {
         return Jwts
                 .builder()
                 .claims(extraClaims)
-                .subject(userDetails.getUsername())
+                .subject(subject)
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSignInKey(), Jwts.SIG.HS256)
@@ -59,8 +68,16 @@ public class JwtService {
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-        return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
+        final String tokenSubject = extractUsername(token);
+        String userIdFromDB;
+
+        if (userDetails instanceof SecurityUser) {
+            userIdFromDB = String.valueOf(((SecurityUser) userDetails).getId());
+        } else {
+            userIdFromDB = userDetails.getUsername();
+        }
+
+        return (tokenSubject.equals(userIdFromDB)) && !isTokenExpired(token);
     }
 
     private boolean isTokenExpired(String token) {

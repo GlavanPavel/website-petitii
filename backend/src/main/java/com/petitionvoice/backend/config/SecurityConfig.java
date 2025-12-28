@@ -32,12 +32,18 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         // rutele de auth
-                        .requestMatchers("/api/accounts/login", "/api/accounts/register").permitAll()
+                        .requestMatchers("/api/accounts/login", "/api/accounts/register")
+                        .permitAll()
                         // swagger
                         .requestMatchers("/docs/**", "/swagger-ui/**", "/v3/api-docs*/**")
+                        .permitAll()
+
+                        // pentru a scoate autorizarea de pe toate rutele
+                        .requestMatchers("/api/**")
                         .permitAll()
 
                         .anyRequest().authenticated()

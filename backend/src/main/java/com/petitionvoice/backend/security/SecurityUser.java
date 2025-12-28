@@ -16,6 +16,10 @@ public class SecurityUser implements UserDetails {
         this.user = user;
     }
 
+    public Integer getId() {
+        return user.getId();
+    }
+
     @Override
     public String getUsername() {
         return user.getUserDetails().getEmail();

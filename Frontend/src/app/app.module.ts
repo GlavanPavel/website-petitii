@@ -6,6 +6,8 @@ import { CoreModule } from './core/core.module';
 import { routes } from './app.routes';
 import { MatIcon } from "@angular/material/icon";
 import { MatIconModule } from "@angular/material/icon";
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { JwtInterceptor } from './services/interceptors/jwt.interceptor';
 
 @NgModule({
   declarations: [
@@ -16,8 +18,12 @@ import { MatIconModule } from "@angular/material/icon";
     CoreModule,
     RouterModule.forRoot(routes),
     MatIcon,
-    MatIconModule,
-],
+    MatIconModule
+  ],
+  providers : [
+    provideHttpClient(withInterceptorsFromDi()),
+    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule {}
