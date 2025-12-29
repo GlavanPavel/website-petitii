@@ -9,11 +9,16 @@ import com.petitionvoice.backend.model.User;
 import com.petitionvoice.backend.repository.PetitionRepository;
 import com.petitionvoice.backend.repository.SignatureRepository;
 import com.petitionvoice.backend.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -38,30 +43,49 @@ public class PetitionService {
         this.petitionMapper = petitionMapper;
     }
 
-    public List<PetitionResponse> getAllPetitions(String keyword, String category) {
-        List<AddedPetition> allPetitions = petitionRepository.findAll();
+    public Page<PetitionResponse> getAllPetitions(String keyword, String category, String orderBy, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
 
-        return allPetitions.stream()
-                .filter(p -> {
-                    // filtrarea dupa categorie
-                    if (category != null && !category.isEmpty()) {
-                        return p.getCategory().equalsIgnoreCase(category);
-                    }
-                    return true;
-                })
-                .filter(p -> {
-                    // filtrare dupa keyword (titlu, descriere)
-                    if (keyword != null && !keyword.isEmpty()) {
-                        String lowerKey = keyword.toLowerCase();
-                        boolean matchesTitle = p.getTitle() != null && p.getTitle().toLowerCase().contains(lowerKey);
-                        boolean matchesDesc = p.getDescription() != null && p.getDescription().toLowerCase().contains(lowerKey);
-                        return matchesTitle || matchesDesc;
-                    }
-                    return true;
-                })
-                .map(petitionMapper::toPetitionResponse)
-                .collect(Collectors.toList());
+        if(keyword != null && keyword.isBlank())
+            keyword = null;
+
+        if(category != null && category.isBlank())
+            category = null;
+
+        if(orderBy != null && orderBy.isBlank())
+            orderBy = null;
+
+        //petitions are shown only 30 more days after deadline
+
+        //get current date
+        LocalDate thirtyDaysAgo = LocalDate.now().minusDays(30);
+        //convert to Date type
+        Date thirtyDaysAgoDate = java.sql.Date.valueOf(thirtyDaysAgo);
+
+        if("trending".equalsIgnoreCase(orderBy)) {
+            return petitionRepository
+                    .findFilteredTrending(keyword, category, thirtyDaysAgoDate, pageable)
+                    .map(petitionMapper::toPetitionResponse);
+        } else if ("neargoal".equalsIgnoreCase(orderBy)) {
+            return petitionRepository
+                    .findFilteredNearGoal(keyword, category, thirtyDaysAgoDate, pageable)
+                    .map(petitionMapper::toPetitionResponse);
+        } else if ("leastsigned".equalsIgnoreCase(orderBy)) {
+            return petitionRepository
+                    .findFilteredLeastSigned(keyword, category, thirtyDaysAgoDate, pageable)
+                    .map(petitionMapper::toPetitionResponse);
+        } else if ("recentlyadded".equalsIgnoreCase(orderBy)) {
+            pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "creation_date"));
+        } else {
+            //closing soon = default
+            pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "expiration_date"));
+
+        }
+
+        return petitionRepository.findFiltered(keyword, category, thirtyDaysAgoDate, pageable)
+                .map(petitionMapper::toPetitionResponse);
     }
+
 
     public PetitionResponse getPetitionById(Integer id) {
         AddedPetition petition = petitionRepository.findById(id)
