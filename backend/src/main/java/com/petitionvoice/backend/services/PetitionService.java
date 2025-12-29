@@ -43,14 +43,14 @@ public class PetitionService {
         this.petitionMapper = petitionMapper;
     }
 
-    public Page<PetitionResponse> getAllPetitions(String keyword, String category, String orderBy, int page, int size) {
+    public Page<PetitionResponse> getAllPetitions(String keyword, List<String> categories, String orderBy, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
 
         if(keyword != null && keyword.isBlank())
             keyword = null;
 
-        if(category != null && category.isBlank())
-            category = null;
+        if(categories != null && categories.isEmpty())
+            categories = null;
 
         if(orderBy != null && orderBy.isBlank())
             orderBy = null;
@@ -64,15 +64,15 @@ public class PetitionService {
 
         if("trending".equalsIgnoreCase(orderBy)) {
             return petitionRepository
-                    .findFilteredTrending(keyword, category, thirtyDaysAgoDate, pageable)
+                    .findFilteredTrending(keyword, categories, thirtyDaysAgoDate, pageable)
                     .map(petitionMapper::toPetitionResponse);
         } else if ("neargoal".equalsIgnoreCase(orderBy)) {
             return petitionRepository
-                    .findFilteredNearGoal(keyword, category, thirtyDaysAgoDate, pageable)
+                    .findFilteredNearGoal(keyword, categories, thirtyDaysAgoDate, pageable)
                     .map(petitionMapper::toPetitionResponse);
         } else if ("leastsigned".equalsIgnoreCase(orderBy)) {
             return petitionRepository
-                    .findFilteredLeastSigned(keyword, category, thirtyDaysAgoDate, pageable)
+                    .findFilteredLeastSigned(keyword, categories, thirtyDaysAgoDate, pageable)
                     .map(petitionMapper::toPetitionResponse);
         } else if ("recentlyadded".equalsIgnoreCase(orderBy)) {
             pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "creation_date"));
@@ -82,7 +82,7 @@ public class PetitionService {
 
         }
 
-        return petitionRepository.findFiltered(keyword, category, thirtyDaysAgoDate, pageable)
+        return petitionRepository.findFiltered(keyword, categories, thirtyDaysAgoDate, pageable)
                 .map(petitionMapper::toPetitionResponse);
     }
 

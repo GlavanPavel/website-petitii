@@ -21,12 +21,12 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
         WHERE (:keyword IS NULL OR
                 LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                 LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
-                AND (:category IS NULL OR LOWER(p.category) = LOWER(:category))
+                AND (:categories IS NULL OR LOWER(p.category) IN :categories)
                 AND (p.expiration_date >= :thirtyDaysAgo)
     """)
     Page<AddedPetition> findFiltered(
             @Param("keyword") String keyword,
-            @Param("category") String category,
+            @Param("categories") List<String> categories,
             @Param("thirtyDaysAgo") Date thirtyDaysAgo,
             Pageable pageable
     );
@@ -38,13 +38,13 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
         WHERE (:keyword IS NULL OR
                 LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                 LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
-                AND (:category IS NULL OR LOWER(p.category) = LOWER(:category))
+                AND (:categories IS NULL OR LOWER(p.category) IN :categories)
                 AND (p.expiration_date >= :thirtyDaysAgo)
                 ORDER BY (p.count / (CAST((CURRENT_DATE - p.creation_date) AS double ) + 1)) DESC
     """)
     Page<AddedPetition> findFilteredTrending(
             @Param("keyword") String keyword,
-            @Param("category") String category,
+            @Param("categories") List<String> categories,
             @Param("thirtyDaysAgo") Date thirtyDaysAgo,
             Pageable pageable
     );
@@ -55,13 +55,13 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
             WHERE (:keyword IS NULL OR
                     LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                     LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
-                    AND (:category IS NULL OR LOWER(p.category) = LOWER(:category))
+                    AND (:categories IS NULL OR LOWER(p.category) IN :categories)
                     AND (p.expiration_date >= :thirtyDaysAgo)
                     ORDER BY (p.count * 1.0 / p.goal) DESC, p.goal ASC
         """)
         Page<AddedPetition> findFilteredNearGoal(
             @Param("keyword") String keyword,
-            @Param("category") String category,
+            @Param("categories") List<String> categories,
             @Param("thirtyDaysAgo") Date thirtyDaysAgo,
             Pageable pageable
         );
@@ -72,13 +72,13 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
             WHERE (:keyword IS NULL OR
                     LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                     LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
-                    AND (:category IS NULL OR LOWER(p.category) = LOWER(:category))
+                    AND (:categories IS NULL OR LOWER(p.category) IN :categories)
                     AND (p.expiration_date >= :thirtyDaysAgo)
                     ORDER BY (p.count * 1.0 / p.goal) ASC, p.goal DESC
         """)
     Page<AddedPetition> findFilteredLeastSigned(
             @Param("keyword") String keyword,
-            @Param("category") String category,
+            @Param("categories") List<String> categories,
             @Param("thirtyDaysAgo") Date thirtyDaysAgo,
             Pageable pageable
     );
