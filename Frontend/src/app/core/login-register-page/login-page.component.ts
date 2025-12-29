@@ -65,7 +65,7 @@ export class LoginPageComponent {
         console.log('Inregistrare reusita', response);
         this.schimbaModul('login');
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Eroare la inregistrare', err);
       }
     });
