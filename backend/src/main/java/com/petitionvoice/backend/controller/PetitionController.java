@@ -4,6 +4,7 @@ import com.petitionvoice.backend.dto.Petition.*;
 import com.petitionvoice.backend.services.PetitionService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,9 +25,12 @@ public class PetitionController {
     @GetMapping
     public ResponseEntity<List<PetitionResponse>> getAllPetitions(
             @RequestParam(required = false) String keyword,
-            @RequestParam(required = false) String category
+            @RequestParam(required = false) List<String> categories,
+            @RequestParam(required = false) String orderBy,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
     ) {
-        return ResponseEntity.ok(petitionService.getAllPetitions(keyword, category));
+        return ResponseEntity.ok((petitionService.getAllPetitions(keyword, categories, orderBy, page, size)).getContent());
     }
 
     @GetMapping("/{id}/details")
