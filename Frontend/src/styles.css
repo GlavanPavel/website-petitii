@@ -67,3 +67,5 @@ button mat-icon {
     background-color: rgba(144, 174, 55, 0.15);
     border-radius: 9px;
 }
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
