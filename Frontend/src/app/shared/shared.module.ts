@@ -9,7 +9,7 @@ import { PetitionCardComponent } from "./petition-card/petition-card.component";
     PetitionCardComponent
   ],
   imports: [
-    CommonModule,
+    CommonModule
 ],
   exports: [
     PetitionCardsSectionComponent,

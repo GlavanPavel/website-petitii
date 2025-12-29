@@ -1,0 +1,61 @@
+<div class="petition-details-dialog">
+    <h1>{{ data.title }}</h1>
+    <img src="{{ data.img }}" alt="petition image">
+    <div class="category-signatures">
+        <div class="detail" id="category">
+            <p>{{ data.category }}</p>
+        </div>
+        <mat-progress-bar mode="determinate" value="{{data.count / data.goal * 100}}"></mat-progress-bar>
+        <div class="detail" id="signatures">
+            <p>Signatures:</p>
+            <p>{{data.count}} / {{data.goal}}</p>
+        </div>
+    </div>
+    <div class="details-container">
+        <div>
+            <div class="detail">
+                <p>Description:</p>
+                <p id="description-content">{{ data.description }}</p>
+            </div>
+        </div>
+        <div>
+            <div class="detail">
+                <p>Petition started on:</p>
+                <p>{{ data.creationDate }}</p>
+            </div>
+            <div class="detail">
+                <p>Last day to sign:</p>
+                <p>{{ data.expirationDate }}</p>
+            </div>
+        
+            <div class="detail">
+                <p>Created by:</p>
+                <p>{{ data.creator }}</p>
+            </div>
+        </div>
+    </div>
+    <button>
+    Sign Petition
+    <mat-icon class="material-symbols-outlined">edit_note</mat-icon>
+    </button>
+    <div class="sign-form">
+        <form [formGroup]="signForm" (ngSubmit)="onSubmit()">
+            <div>
+                <label>First Name:</label><br>
+                <input type="text" formControlName="firstName">
+            </div>
+            <div>
+                <label>Last Name:</label><br>
+                <input type="text" formControlName="lastName">
+            </div>
+            <div>
+                <label>Email:</label><br>
+                <input type="text" formControlName="email">
+            </div>
+            <div>
+                <label>Phone:</label><br>
+                <input type="text" formControlName="phone">
+            </div>
+        </form>
+    </div>
+</div>
