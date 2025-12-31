@@ -1,15 +1,31 @@
 <nav>
   <div class="nav-left">
-    <a routerLink="/home" class="logo-container">
-      <img src="/img/logo-icon.png" alt="App Logo" class="site-logo" />
+    <a routerLink="/home" class="logo-link">
+      <img src="/img/logo-icon.png" alt="Logo" class="site-logo" />
     </a>
 
-    <a routerLink="/home" routerLinkActive="active">HOME</a>
-    <a routerLink="/petitions" routerLinkActive="active">PETITIONS</a>
-    <a routerLink="/about-us" routerLinkActive="active">ABOUT US</a>
+    <a routerLink="/home" routerLinkActive="active" class="menu-item">
+      HOME
+      <mat-icon>home</mat-icon>
+    </a>
+
+    <a routerLink="/petitions" routerLinkActive="active" class="menu-item">
+      PETITIONS
+      <mat-icon>description</mat-icon>
+    </a>
+
+    <a routerLink="/about-us" routerLinkActive="active" class="menu-item">
+      ABOUT US
+      <mat-icon>info</mat-icon>
+    </a>
   </div>
 
-  <a id="account" routerLink="/login" routerLinkActive="active">
+  <a
+    id="account"
+    routerLink="/login"
+    routerLinkActive="active"
+    class="menu-item"
+  >
     LOGIN
     <mat-icon class="material-symbols-outlined">account_circle</mat-icon>
   </a>

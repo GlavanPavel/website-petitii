@@ -1,5 +1,4 @@
 /* You can add global styles to this file, and also import other style files */
-/* You can add global styles to this file, and also import other style files */
 :root {
   --background-color: #ffffff;
   --section-color: #f5f3f0;
@@ -75,14 +74,33 @@ body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
+
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
 }
+
 .site-logo {
   height: 40px;
   width: auto;
-  cursor: pointer;
   display: block;
+  transition: transform 0.3s ease;
+}
+
+.site-logo:hover {
+  transform: scale(1.1);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+
+  transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: scale(1.1);
 }
