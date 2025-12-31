@@ -1,42 +1,54 @@
-<nav> 
-    <div>
-        <a routerLink="/home" routerLinkActive="active">HOME</a>
-        <a routerLink="/petitions" routerLinkActive="active">PETITIONS</a>
-        <a routerLink="/about-us" routerLinkActive="active">ABOUT US</a>
-    </div>
-    <a id="account" routerLink="/login" routerLinkActive="active">
-        LOGIN
-        <mat-icon class="material-symbols-outlined">account_circle</mat-icon>
+<nav>
+  <div class="nav-left">
+    <a routerLink="/home" class="logo-container">
+      <img src="/img/logo-icon.png" alt="App Logo" class="site-logo" />
     </a>
+
+    <a routerLink="/home" routerLinkActive="active">HOME</a>
+    <a routerLink="/petitions" routerLinkActive="active">PETITIONS</a>
+    <a routerLink="/about-us" routerLinkActive="active">ABOUT US</a>
+  </div>
+
+  <a id="account" routerLink="/login" routerLinkActive="active">
+    LOGIN
+    <mat-icon class="material-symbols-outlined">account_circle</mat-icon>
+  </a>
 </nav>
 
 <main class="main">
-    <router-outlet></router-outlet>
+  <router-outlet></router-outlet>
 </main>
 
 <footer>
-    <p>Make your voice count. Sign petitions for a better society.<p>
-    <img src="/img/footer-picture3.png" alt="footer">
-    <div class="footer-description">
-        <div class="footer-info">
-            <div class="info">
-                <p>Email Address<p>
-                <p>petition_voice&#64;gmail.com</p>
-            </div>
-            <div class="info">
-                <p>Phone Number<p>
-                <p>+40 756 902 336</p>
-            </div>
-            <div class="info">
-                <p>Location<p>
-                <p>Iasi, Romania</p>
-            </div>
-            <div class="info">
-                <p>Working Hours<p>
-                <p>Mon-Fri, 9:00 AM - 5:00 PM</p>
-            </div>
-        </div>
+  <p>Make your voice count. Sign petitions for a better society.</p>
+  <p>
+    <img src="/img/footer-picture3.png" alt="footer" />
+  </p>
+
+  <div class="footer-description">
+    <div class="footer-info">
+      <div class="info">
+        <p>Email Address</p>
+        <p></p>
+        <p>petition_voice&#64;gmail.com</p>
+      </div>
+      <div class="info">
+        <p>Phone Number</p>
+        <p></p>
+        <p>+40 756 902 336</p>
+      </div>
+      <div class="info">
+        <p>Location</p>
+        <p></p>
+        <p>Iasi, Romania</p>
+      </div>
+      <div class="info">
+        <p>Working Hours</p>
+        <p></p>
+        <p>Mon-Fri, 9:00 AM - 5:00 PM</p>
+      </div>
     </div>
-    
-    <b><p>&copy; 2025 PetitionVoice. All rights reserved.</p></b>
+  </div>
+
+  <b><p>&copy; 2025 PetitionVoice. All rights reserved.</p></b>
 </footer>
