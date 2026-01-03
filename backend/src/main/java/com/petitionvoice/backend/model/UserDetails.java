@@ -26,4 +26,4 @@ public class UserDetails {
     @MapsId
     @JoinColumn(name = "user_details_id")
     private User user;
-}
+} 
