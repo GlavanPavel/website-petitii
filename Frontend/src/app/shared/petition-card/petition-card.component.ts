@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PetitionDetailsDialogComponent } from '../petition-details-dialog/petition-details-dialog.component';
+import { PetitionResponse } from '../../services/models/petition.model';
 
 @Component({
   selector: 'app-petition-card',
@@ -9,6 +10,9 @@ import { PetitionDetailsDialogComponent } from '../petition-details-dialog/petit
   styleUrl: './petition-card.component.css'
 })
 export class PetitionCardComponent {
+
+  @Input() petition!: PetitionResponse;
+
   constructor(private dialog: MatDialog) {}
 
   openDetailsDialog(){
