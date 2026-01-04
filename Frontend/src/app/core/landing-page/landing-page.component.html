@@ -43,15 +43,15 @@
         </div>
 
         <div class="filter-buttons">
-            <button class="green-button" (click)="changeOrder('recentlyadded')">
+            <button class="green-button" [class.active]="activeOrder === 'recentlyadded'" (click)="changeOrder('recentlyadded')">
                 Recently Added
                 <mat-icon class="material-symbols-outlined">update</mat-icon>
             </button>
-            <button class="green-button" (click)="changeOrder('trending')">
+            <button class="green-button" [class.active]="activeOrder === 'trending'" (click)="changeOrder('trending')">
                 Trending
                 <mat-icon class="material-symbols-outlined">flash_on</mat-icon>
             </button>
-            <button class="green-button" (click)="changeOrder('neargoal')">
+            <button class="green-button" [class.active]="activeOrder === 'neargoal'" (click)="changeOrder('neargoal')">
                 Near Goal
                  <mat-icon class="material-symbols-outlined">rocket_launch</mat-icon>
             </button>

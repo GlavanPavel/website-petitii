@@ -11,19 +11,22 @@ import { PetitionResponse } from '../../services/models/petition.model';
 export class LandingPageComponent implements OnInit {
   petitions: PetitionResponse[] = [];
 
+  activeOrder: 'recentlyadded' | 'trending' | 'neargoal' = 'recentlyadded';
+
   constructor(private petitionService: PetitionService) {}
 
   ngOnInit(): void {
-    this.loadPetitions('recentlyadded');
+    this.loadPetitions();
   }
 
-  changeOrder(orderBy: string): void {
-    this.loadPetitions(orderBy);
+  changeOrder(orderBy: 'recentlyadded' | 'trending' | 'neargoal'): void {
+    this.activeOrder = orderBy;
+    this.loadPetitions();
   }
 
-  private loadPetitions(orderBy: string): void {
+  private loadPetitions(): void {
     this.petitionService.getAllPetitions({
-      orderBy,
+      orderBy: this.activeOrder,
       size: 8
     }).subscribe(petitions => {
       this.petitions = petitions
