@@ -16,21 +16,37 @@
 
     <div class="search-filter-category">
         <div class="search-and-filter">
-            <input type="text" id="search-input" name="search-input" placeholder="Search petitions...">
+            <div class="search-input-wrapper">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    name="search-input" 
+                    placeholder="Search petitions..." 
+                    [(ngModel)]="keyword" 
+                    (keyup.enter)="onSearch()">
+
+                <button 
+                    class="clear-button"
+                    *ngIf="keyword"
+                    (click)="clearSearch()">
+                    X
+                </button>
+            </div>
+
             <div class="filter-select">
-                <select name="filters" id="filters">
-                    <option value="order-by">Order by</option>
-                    <option value="recently-added">Recently Added</option>
+                <select name="filters" id="filters" #filters (change)="onOrderChange(filters.value)">
+                    <option value="recentlyadded">Recently Added</option>
                     <option value="trending">Trending</option>
-                    <option value="near-goal">Near Goal</option>
-                    <option value="least-signed">Least Signed</option>
+                    <option value="neargoal">Near Goal</option>
+                    <option value="leastsigned">Least Signed</option>
+                    <option value="closingsoon">Closing Soon</option>
                 </select>
             </div>
         </div>
         <div class="category-list">
-            <mat-chip-listbox aria-label="Petition categories" multiple>
+            <mat-chip-listbox aria-label="Petition categories" multiple [formControl]="selectedCategoriesControl">
                 <mat-chip-option value="animals">Animals</mat-chip-option>
-                <mat-chip-option value="human-rights">Human Rights</mat-chip-option>
+                <mat-chip-option value="human_rights">Human Rights</mat-chip-option>
                 <mat-chip-option value="environment">Environment</mat-chip-option>
                 <mat-chip-option value="education">Education</mat-chip-option>
                 <mat-chip-option value="healthcare">Healthcare</mat-chip-option>
@@ -40,19 +56,14 @@
     </div>
 
     <div class="petitions">
-        <app-petition-cards-section></app-petition-cards-section>
-        <app-petition-cards-section></app-petition-cards-section>
-        <app-petition-cards-section></app-petition-cards-section>
-        <app-petition-cards-section></app-petition-cards-section>
-        <app-petition-cards-section></app-petition-cards-section>
+        <app-petition-cards-section 
+            [petitions]="petitions">
+        </app-petition-cards-section>
     </div>
 
     <div class="pagination">
-        <button class="prev-page" disabled>&lt;</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>4</button>
-        <button class="next-page">&gt;</button>
+        <button (click)="prevPage()" class="prev-page" [disabled]="page === 0">&lt;</button>
+        <span> {{ page + 1 }}</span>
+        <button (click)="nextPage()" class="next-page" [disabled]="petitions.length <= size">&gt;</button>
     </div>
 </div>

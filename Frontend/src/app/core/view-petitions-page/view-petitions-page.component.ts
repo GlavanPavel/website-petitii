@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { PetitionResponse } from '../../services/models/petition.model';
+import { PetitionService } from '../../services/petition.service';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-view-petitions-page',
@@ -6,6 +9,71 @@ import { Component } from '@angular/core';
   templateUrl: './view-petitions-page.component.html',
   styleUrl: './view-petitions-page.component.css'
 })
-export class ViewPetitionsPageComponent {
+export class ViewPetitionsPageComponent implements OnInit {
+
+  petitions: PetitionResponse[] = [];
+
+  keyword = '';
+  orderBy = 'recentlyadded';
+
+  page = 0;
+  size = 16;
+
+  constructor(private petitionService: PetitionService) {}
+
+  ngOnInit(): void {
+    this.applyCategories();
+    this.loadPetitions();
+  }
+
+  selectedCategoriesControl = new FormControl<string[]>([], { nonNullable: true });
+
+  private applyCategories() {
+    this.selectedCategoriesControl.valueChanges.subscribe(() => {
+      this.page = 0;
+      this.loadPetitions();
+    });
+  }
+
+  loadPetitions() {
+    //obtain selected categories
+    const categories = this.selectedCategoriesControl.value;
+
+    this.petitionService.getAllPetitions({
+      keyword: this.keyword || undefined,
+      categories: categories.length ? categories : undefined,
+      orderBy: this.orderBy,
+      page: this.page,
+      size: this.size
+    }).subscribe(petitions => this.petitions = petitions);
+  }
+
+  onSearch() {
+    this.page = 0;
+    this.loadPetitions();
+  }
+
+  clearSearch() {
+    this.keyword='';
+    this.onSearch();
+  }
+
+  onOrderChange(orderBy: string) {
+    this.orderBy = orderBy;
+    this.page = 0;
+    this.loadPetitions();
+  }
+
+  nextPage() {
+    this.page++;
+    this.loadPetitions();
+  }
+
+  prevPage() {
+    if(this.page > 0) {
+      this.page--;
+      this.loadPetitions();
+    }
+  }
 
 }

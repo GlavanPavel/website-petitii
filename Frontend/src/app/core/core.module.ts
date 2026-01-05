@@ -7,6 +7,7 @@ import { LandingPageComponent } from './landing-page/landing-page.component';
 import { ViewPetitionsPageComponent } from './view-petitions-page/view-petitions-page.component';
 import { SharedModule } from '../shared/shared.module';
 import { MatChipsModule } from '@angular/material/chips';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,9 @@ import { MatChipsModule } from '@angular/material/chips';
     MatIconModule,
     MatButtonModule,
     SharedModule,
-    MatChipsModule
-  ]
+    MatChipsModule,
+    FormsModule,
+    ReactiveFormsModule
+]
 })
 export class CoreModule { }
