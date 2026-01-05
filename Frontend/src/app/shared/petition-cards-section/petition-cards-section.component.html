@@ -1,12 +1,8 @@
 <div class="petition-cards-container">
-        <div class="petition-cards-row">
-            <div class="first-half-row">
-                <app-petition-card></app-petition-card>
-                <app-petition-card></app-petition-card>
-            </div>
-            <div class="second-half-row">
-                <app-petition-card></app-petition-card>
-                <app-petition-card></app-petition-card>
-            </div>
+    <div class="petition-cards-row">
+        <app-petition-card
+            *ngFor="let petition of petitions"
+            [petition]="petition">
+        </app-petition-card>
     </div>
 </div>

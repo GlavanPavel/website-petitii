@@ -16,7 +16,7 @@
 
 .petition-info p {
     color: var(--not-important-text-color);
-    text-align: justify;
+    justify-self: center;
 }
 
 .petition-card img{

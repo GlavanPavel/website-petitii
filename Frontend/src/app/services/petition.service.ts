@@ -20,10 +20,28 @@ export class PetitionService{
   constructor(private http: HttpClient){}
 
  // GET /api/petitions
-  getAllPetitions(filters?: { keyword?: string; category?: string }): Observable<PetitionResponse[]> {
+  getAllPetitions(filters?: { 
+    keyword?: string;
+    categories?: string[];
+    orderBy?: string;
+    page?: number;
+    size?: number; 
+  }): Observable<PetitionResponse[]> {
+
     let params = new HttpParams();
     if (filters?.keyword) params = params.append('keyword', filters.keyword);
-    if (filters?.category) params = params.append('category', filters.category);
+
+    if (filters?.categories?.length) {
+      filters.categories.forEach(category => {
+        params = params.append('categories', category);
+      });
+    }
+
+    if(filters?.orderBy) params = params.append('orderBy', filters.orderBy);
+
+    if(filters?.page !== undefined) params = params.append('page', filters.page.toString());
+
+    if(filters?.size !== undefined) params = params.append('size', filters.size.toString());
 
     return this.http.get<PetitionResponse[]>(this.apiUrl, { params });
   }

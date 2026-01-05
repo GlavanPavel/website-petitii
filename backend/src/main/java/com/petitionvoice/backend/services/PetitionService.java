@@ -75,10 +75,10 @@ public class PetitionService {
                     .findFilteredLeastSigned(keyword, categories, thirtyDaysAgoDate, pageable)
                     .map(petitionMapper::toPetitionResponse);
         } else if ("recentlyadded".equalsIgnoreCase(orderBy)) {
-            pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "creation_date"));
+            pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("creation_date"), Sort.Order.asc("id")));
         } else {
             //closing soon = default
-            pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "expiration_date"));
+            pageable = PageRequest.of(page, size, Sort.by(Sort.Order.asc("expiration_date"), Sort.Order.asc("id")));
 
         }
 

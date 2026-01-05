@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { PetitionResponse } from '../../services/models/petition.model';
 
 @Component({
   selector: 'app-petition-cards-section',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './petition-cards-section.component.css'
 })
 export class PetitionCardsSectionComponent {
-
+  @Input() petitions: PetitionResponse[] = [];
 }
