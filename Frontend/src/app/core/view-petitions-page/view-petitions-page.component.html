@@ -64,6 +64,6 @@
     <div class="pagination">
         <button (click)="prevPage()" class="prev-page" [disabled]="page === 0">&lt;</button>
         <span> {{ page + 1 }}</span>
-        <button (click)="nextPage()" class="next-page" [disabled]="petitions.length <= size">&gt;</button>
+        <button (click)="nextPage()" class="next-page" [disabled]="!hasNext">&gt;</button>
     </div>
 </div>

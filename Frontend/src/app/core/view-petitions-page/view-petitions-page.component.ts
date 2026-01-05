@@ -18,6 +18,7 @@ export class ViewPetitionsPageComponent implements OnInit {
 
   page = 0;
   size = 16;
+  hasNext = false;
 
   constructor(private petitionService: PetitionService) {}
 
@@ -45,7 +46,11 @@ export class ViewPetitionsPageComponent implements OnInit {
       orderBy: this.orderBy,
       page: this.page,
       size: this.size
-    }).subscribe(petitions => this.petitions = petitions);
+    }).subscribe(petitions => {
+      this.petitions = petitions;
+      //next page is not empty only if actual page is full
+      this.hasNext = petitions.length === this.size;
+    });
   }
 
   onSearch() {
@@ -65,8 +70,10 @@ export class ViewPetitionsPageComponent implements OnInit {
   }
 
   nextPage() {
-    this.page++;
-    this.loadPetitions();
+    if(this.hasNext) {
+      this.page++;
+      this.loadPetitions();
+    }
   }
 
   prevPage() {
