@@ -40,7 +40,8 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
                 LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
                 AND (:categories IS NULL OR LOWER(p.category) IN :categories)
                 AND (p.expiration_date >= :thirtyDaysAgo)
-                ORDER BY (p.count / (CAST((CURRENT_DATE - p.creation_date) AS double ) + 1)) DESC
+                ORDER BY (p.count / (CAST((CURRENT_DATE - p.creation_date) AS double ) + 1)) DESC,
+                    p.id ASC
     """)
     Page<AddedPetition> findFilteredTrending(
             @Param("keyword") String keyword,
@@ -57,7 +58,7 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
                     LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
                     AND (:categories IS NULL OR LOWER(p.category) IN :categories)
                     AND (p.expiration_date >= :thirtyDaysAgo)
-                    ORDER BY (p.count * 1.0 / p.goal) DESC, p.goal ASC
+                    ORDER BY (p.count * 1.0 / p.goal) DESC, p.goal ASC, p.id ASC
         """)
         Page<AddedPetition> findFilteredNearGoal(
             @Param("keyword") String keyword,
@@ -74,7 +75,7 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
                     LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
                     AND (:categories IS NULL OR LOWER(p.category) IN :categories)
                     AND (p.expiration_date >= :thirtyDaysAgo)
-                    ORDER BY (p.count * 1.0 / p.goal) ASC, p.goal DESC
+                    ORDER BY (p.count * 1.0 / p.goal) ASC, p.goal DESC, p.id ASC
         """)
     Page<AddedPetition> findFilteredLeastSigned(
             @Param("keyword") String keyword,
