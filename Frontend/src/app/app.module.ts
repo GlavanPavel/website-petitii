@@ -8,6 +8,8 @@ import { MatIcon } from "@angular/material/icon";
 import { MatIconModule } from "@angular/material/icon";
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { JwtInterceptor } from './services/interceptors/jwt.interceptor';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ToastrModule } from 'ngx-toastr';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,14 @@ import { JwtInterceptor } from './services/interceptors/jwt.interceptor';
     CoreModule,
     RouterModule.forRoot(routes),
     MatIcon,
-    MatIconModule
+    MatIconModule,
+    BrowserAnimationsModule,
+    ToastrModule.forRoot({
+      positionClass: 'toast-bottom-center',
+      timeOut: 3000,
+      preventDuplicates: true,
+      closeButton: true
+    }),
   ],
   providers : [
     provideHttpClient(withInterceptorsFromDi()),

@@ -5,10 +5,11 @@ import { MatProgressBar } from "@angular/material/progress-bar";
 import { MatIcon } from '@angular/material/icon';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PetitionService } from '../../services/petition.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-petition-details-dialog',
-  imports: [MatProgressBar, MatIcon, ReactiveFormsModule],
+  imports: [CommonModule, MatProgressBar, MatIcon, ReactiveFormsModule],
   templateUrl: './petition-details-dialog.component.html',
   styleUrl: './petition-details-dialog.component.css'
 })

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { PetitionResponse } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
 import { FormControl } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-view-petitions-page',
@@ -20,7 +21,7 @@ export class ViewPetitionsPageComponent implements OnInit {
   size = 16;
   hasNext = false;
 
-  constructor(private petitionService: PetitionService) {}
+  constructor(private petitionService: PetitionService, private toastr: ToastrService) {}
 
   ngOnInit(): void {
     this.applyCategories();
@@ -46,12 +47,20 @@ export class ViewPetitionsPageComponent implements OnInit {
       orderBy: this.orderBy,
       page: this.page,
       size: this.size
-    }).subscribe(petitions => {
-      this.petitions = petitions;
-      //next page is not empty only if actual page is full
-      this.hasNext = petitions.length === this.size;
+    }).subscribe({
+      next: (petitions) => {
+        this.petitions = petitions;
+        //next page is not empty only if actual page is full
+        this.hasNext = petitions.length === this.size;
+      },
+      error: (err) => {
+        this.petitions = [];
+        this.hasNext = false;
+        this.toastr.error('Error getting petitions');
+      }
     });
   }
+
 
   onSearch() {
     this.page = 0;

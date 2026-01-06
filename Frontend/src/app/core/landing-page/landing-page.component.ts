@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { PetitionService } from '../../services/petition.service';
 import { PetitionResponse } from '../../services/models/petition.model';
+import { FormControl } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-landing-page',
@@ -13,7 +15,7 @@ export class LandingPageComponent implements OnInit {
 
   activeOrder: 'recentlyadded' | 'trending' | 'neargoal' = 'recentlyadded';
 
-  constructor(private petitionService: PetitionService) {}
+  constructor(private petitionService: PetitionService, private toastr: ToastrService) {}
 
   ngOnInit(): void {
     this.loadPetitions();
@@ -28,8 +30,12 @@ export class LandingPageComponent implements OnInit {
     this.petitionService.getAllPetitions({
       orderBy: this.activeOrder,
       size: 8
-    }).subscribe(petitions => {
-      this.petitions = petitions
+    }).subscribe({
+      next: (petitions) => this.petitions = petitions,
+      error: (err) => {
+        this.petitions = [];
+        this.toastr.error('Error getting petitions');
+      }
     });
   }
 
