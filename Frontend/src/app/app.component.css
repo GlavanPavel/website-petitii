@@ -8,8 +8,8 @@ nav {
   align-items: center;
   background-color: var(--section-color);
   color: var(--text-color);
-
   font-weight: bold;
+  z-index: 100;
 }
 
 nav div.nav-left {
@@ -44,46 +44,150 @@ nav a.active {
 }
 
 .account-area {
-  margin-right: 25px;
+  margin-right: 30px;
+  position: relative;
 }
 
-.user-profile {
+.user-profile-wrapper {
+  position: relative;
+}
+
+.signed-in-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--text-color);
   display: flex;
   align-items: center;
+  gap: 5px;
+  transition: color 0.3s ease;
+}
+
+.signed-in-btn:hover,
+.signed-in-btn.active {
+  color: var(--important-text-color);
+  background-color: transparent;
+  border: none;
+}
+
+.user-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.arrow-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.dropdown-card {
+  position: absolute;
+  top: 130%;
+  right: 0;
+  width: 300px;
+  background-color: white;
+  color: #333;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e0e0e0;
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-header {
+  background-color: #f8f9fa;
+  padding: 15px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  color: #444;
+}
+
+.dropdown-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
   gap: 15px;
 }
 
-.user-text {
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.detail-icon {
+  color: #777;
+  font-size: 22px;
+  margin-top: 2px;
+}
+
+.text-group {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.2;
 }
 
-.user-name {
-  font-size: 1rem;
+.label {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
   font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
 }
 
-.user-email {
-  font-size: 0.8rem;
-  font-weight: normal;
-  opacity: 0.8;
+.value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #222;
+  word-break: break-all;
 }
 
-.logout-btn {
-  background: transparent;
+.dropdown-footer {
+  padding: 15px;
+  background-color: #fff;
+  border-top: 1px solid #eee;
+}
+
+.logout-btn-full {
+  width: 100%;
+  background-color: #d32f2f;
+  color: white;
   border: none;
-  color: var(--text-color);
+  padding: 12px;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
   display: flex;
+  justify-content: center;
   align-items: center;
-  padding: 5px;
-  transition: color 0.2s;
+  gap: 8px;
+  transition: background 0.2s;
 }
 
-.logout-btn:hover {
-  color: #ff4444;
+.logout-btn-full:hover {
+  background-color: #b71c1c;
 }
 
 footer {

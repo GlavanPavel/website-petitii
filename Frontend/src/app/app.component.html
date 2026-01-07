@@ -22,21 +22,61 @@
 
   <div
     class="account-area"
-    *ngIf="currentUser$ | async as user; else loginLink"
+    *ngIf="currentUser$ | async as user; else loginTemplate"
   >
-    <div class="user-profile">
-      <div class="user-text">
-        <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
-        <span class="user-email">{{ user.email }}</span>
-      </div>
-
-      <button (click)="logout()" class="logout-btn" title="Logout">
-        <mat-icon>logout</mat-icon>
+    <div class="user-profile-wrapper">
+      <button
+        class="signed-in-btn"
+        (click)="toggleUserMenu()"
+        [class.active]="showUserDetails"
+      >
+        <mat-icon class="user-icon">account_circle</mat-icon>
+        <span class="btn-text">Signed In</span>
+        <mat-icon class="arrow-icon">{{
+          showUserDetails ? "expand_less" : "expand_more"
+        }}</mat-icon>
       </button>
+
+      <div class="dropdown-card" *ngIf="showUserDetails">
+        <div class="dropdown-header">Account Details</div>
+
+        <div class="dropdown-content">
+          <div class="detail-row">
+            <mat-icon class="detail-icon">badge</mat-icon>
+            <div class="text-group">
+              <span class="label">First Name</span>
+              <span class="value">{{ user.firstName }}</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <mat-icon class="detail-icon">badge</mat-icon>
+            <div class="text-group">
+              <span class="label">Last Name</span>
+              <span class="value">{{ user.lastName }}</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <mat-icon class="detail-icon">email</mat-icon>
+            <div class="text-group">
+              <span class="label">Email Address</span>
+              <span class="value">{{ user.email }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown-footer">
+          <button (click)="logout()" class="logout-btn-full">
+            LOGOUT
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <ng-template #loginLink>
+  <ng-template #loginTemplate>
     <a
       id="account"
       routerLink="/login"

@@ -62,15 +62,11 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     const token = this.getToken();
-    if (!token) {
-      return false;
-    }
-
+    if (!token) return false;
     if (this.isTokenExpired(token)) {
       this.logout();
       return false;
     }
-
     return true;
   }
 
@@ -102,7 +98,6 @@ export class AuthService {
   private decodeAndNotify(token: string): void {
     try {
       const decoded: any = jwtDecode(token);
-
       const user: UserPayload = {
         sub: decoded.sub,
         email: decoded.email,
@@ -111,7 +106,6 @@ export class AuthService {
         role: decoded.role,
         exp: decoded.exp,
       };
-
       this.currentUserSubject.next(user);
     } catch (e) {
       this.currentUserSubject.next(null);
