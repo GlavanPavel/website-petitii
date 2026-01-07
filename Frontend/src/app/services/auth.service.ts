@@ -52,7 +52,7 @@ export class AuthService {
     }
 
     if (this.isTokenExpired(token)) {
-      //daca a expirat, delogam user-ul
+      // daca a expirat, delogam user-ul
       this.logout();
       return false;
     }
