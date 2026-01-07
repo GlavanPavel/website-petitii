@@ -5,7 +5,7 @@ import { RouterOutlet, RouterLinkActive } from '@angular/router';
   selector: 'app-root',
   standalone: false,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
   title = 'Frontend';
