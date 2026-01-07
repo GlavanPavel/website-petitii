@@ -12,8 +12,7 @@ nav {
   font-weight: bold;
 }
 
-/* ✅ ASA E CORECT - Se aplica doar la stanga */
-.nav-left {
+nav div.nav-left {
   width: 50%;
   margin: 0 25px;
   display: flex;
@@ -41,6 +40,50 @@ nav a.active {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  margin-right: 25px;
+}
+
+.account-area {
+  margin-right: 25px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.user-email {
+  font-size: 0.8rem;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.logout-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  transition: color 0.2s;
+}
+
+.logout-btn:hover {
+  color: #ff4444;
 }
 
 footer {
@@ -83,70 +126,4 @@ footer img {
 footer p:last-child {
   margin: 0px 0px 2px 0px;
   text-align: center;
-}
-
-/* --- STILURI NOI PENTRU LOGGED IN / LOGOUT --- */
-
-/* Containerul din dreapta */
-/* Containerul din dreapta */
-.auth-group {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-
-  /* --- ADAUGA/SCHIMBA LINIILE ACESTEA --- */
-  width: auto; /* IMPORTANT: Asta il lasa sa ocupe doar cat spatiu are nevoie, nu 50% */
-  margin-right: 25px; /* Pune 25px (ca restul) sau 10px daca il vrei si mai in dreapta */
-}
-
-/* Stilul pentru textul LOGGED IN */
-.logged-text {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.85rem;
-  letter-spacing: 1px;
-  color: var(--text-color); /* Sau poti pune 'white' daca fundalul e inchis */
-  opacity: 0.9;
-  font-weight: 700;
-}
-
-/* Iconita mica verde de langa text (optional, arata bine) */
-.check-icon {
-  font-size: 18px;
-  height: 18px;
-  width: 18px;
-  color: #4caf50; /* Verde subtil */
-}
-
-/* Bara verticala intre text si buton */
-.divider {
-  height: 25px;
-  width: 1px;
-  background-color: rgba(255, 255, 255, 0.3);
-}
-
-/* Butonul de Logout */
-.logout-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-}
-
-/* ICONITA ROSIE DE LOGOUT */
-.logout-btn mat-icon {
-  color: #ff4444; /* Rosu aprins */
-  font-size: 28px; /* Putin mai mare decat restul */
-  width: 28px;
-  height: 28px;
-}
-
-/* Efect la hover pe buton */
-.logout-btn:hover {
-  transform: scale(1.1); /* Se mareste putin cand pui mouse-ul */
 }

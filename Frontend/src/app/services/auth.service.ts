@@ -5,11 +5,19 @@ import { Router } from '@angular/router';
 import { LoginRequest, RegisterRequest } from './models/auth.model';
 import { jwtDecode } from 'jwt-decode';
 
+export interface UserPayload {
+  sub: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  exp: number;
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  // url-ul pt backend
   private apiUrl = 'http://localhost:8079/api/accounts';
   private tokenKey = 'auth_token';
 
@@ -18,7 +26,12 @@ export class AuthService {
   );
   public isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
 
-  constructor(private http: HttpClient, private router: Router) {}
+  private currentUserSubject = new BehaviorSubject<UserPayload | null>(null);
+  public currentUser$ = this.currentUserSubject.asObservable();
+
+  constructor(private http: HttpClient, private router: Router) {
+    this.loadUserFromToken();
+  }
 
   register(data: RegisterRequest): Observable<any> {
     return this.http.post(`${this.apiUrl}/register`, data);
@@ -31,6 +44,7 @@ export class AuthService {
         tap((token) => {
           localStorage.setItem(this.tokenKey, token);
           this.isAuthenticatedSubject.next(true);
+          this.decodeAndNotify(token);
         })
       );
   }
@@ -38,6 +52,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem(this.tokenKey);
     this.isAuthenticatedSubject.next(false);
+    this.currentUserSubject.next(null);
     this.router.navigate(['/login']);
   }
 
@@ -52,7 +67,6 @@ export class AuthService {
     }
 
     if (this.isTokenExpired(token)) {
-      // daca a expirat, delogam user-ul
       this.logout();
       return false;
     }
@@ -67,15 +81,40 @@ export class AuthService {
   private isTokenExpired(token: string): boolean {
     try {
       const decoded: any = jwtDecode(token);
-
       if (!decoded.exp) return true;
-
       const expirationDate = decoded.exp * 1000;
       const now = Date.now();
-
       return now > expirationDate;
     } catch (e) {
       return true;
+    }
+  }
+
+  private loadUserFromToken(): void {
+    const token = this.getToken();
+    if (token && !this.isTokenExpired(token)) {
+      this.decodeAndNotify(token);
+    } else {
+      this.currentUserSubject.next(null);
+    }
+  }
+
+  private decodeAndNotify(token: string): void {
+    try {
+      const decoded: any = jwtDecode(token);
+
+      const user: UserPayload = {
+        sub: decoded.sub,
+        email: decoded.email,
+        firstName: decoded.firstName,
+        lastName: decoded.lastName,
+        role: decoded.role,
+        exp: decoded.exp,
+      };
+
+      this.currentUserSubject.next(user);
+    } catch (e) {
+      this.currentUserSubject.next(null);
     }
   }
 }

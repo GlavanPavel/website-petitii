@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { AuthService } from './services/auth.service';
+import { RouterOutlet, RouterLinkActive } from '@angular/router';
+import { AuthService, UserPayload } from './services/auth.service'; // Importam interfata
 import { Observable } from 'rxjs';
 
 @Component({
@@ -11,10 +12,10 @@ import { Observable } from 'rxjs';
 export class AppComponent {
   title = 'Frontend';
 
-  isAuthenticated$: Observable<boolean>;
+  currentUser$: Observable<UserPayload | null>;
 
   constructor(private authService: AuthService) {
-    this.isAuthenticated$ = this.authService.isAuthenticated$;
+    this.currentUser$ = this.authService.currentUser$;
   }
 
   logout() {
