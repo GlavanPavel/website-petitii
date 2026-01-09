@@ -38,14 +38,31 @@
       </button>
 
       <div class="dropdown-card" *ngIf="showUserDetails">
-        <div class="dropdown-header">Account Details</div>
+        <div class="dropdown-header">
+          <span>Account Details</span>
+          <button
+            *ngIf="!isEditMode"
+            (click)="enableEdit(user)"
+            class="icon-btn-edit"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
 
         <div class="dropdown-content">
           <div class="detail-row">
             <mat-icon class="detail-icon">badge</mat-icon>
             <div class="text-group">
               <span class="label">First Name</span>
-              <span class="value">{{ user.firstName }}</span>
+              <span *ngIf="!isEditMode" class="value">{{
+                user.firstName
+              }}</span>
+              <input
+                *ngIf="isEditMode"
+                type="text"
+                [(ngModel)]="editFirstName"
+                class="edit-input"
+              />
             </div>
           </div>
 
@@ -53,7 +70,13 @@
             <mat-icon class="detail-icon">badge</mat-icon>
             <div class="text-group">
               <span class="label">Last Name</span>
-              <span class="value">{{ user.lastName }}</span>
+              <span *ngIf="!isEditMode" class="value">{{ user.lastName }}</span>
+              <input
+                *ngIf="isEditMode"
+                type="text"
+                [(ngModel)]="editLastName"
+                class="edit-input"
+              />
             </div>
           </div>
 
@@ -63,6 +86,11 @@
               <span class="label">Email Address</span>
               <span class="value">{{ user.email }}</span>
             </div>
+          </div>
+
+          <div class="edit-actions" *ngIf="isEditMode">
+            <button (click)="saveChanges(user)" class="save-btn">Save</button>
+            <button (click)="cancelEdit()" class="cancel-btn">Cancel</button>
           </div>
         </div>
 

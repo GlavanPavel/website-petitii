@@ -6,6 +6,7 @@ import { LoginRequest, RegisterRequest } from './models/auth.model';
 import { jwtDecode } from 'jwt-decode';
 
 export interface UserPayload {
+  id: number;
   sub: string;
   email: string;
   firstName: string;
@@ -47,6 +48,24 @@ export class AuthService {
           this.decodeAndNotify(token);
         })
       );
+  }
+
+  updateProfile(
+    id: number,
+    data: { firstName: string; lastName: string }
+  ): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/${id}`, data).pipe(
+      tap((updatedUser) => {
+        const currentUser = this.currentUserSubject.value;
+        if (currentUser) {
+          this.currentUserSubject.next({
+            ...currentUser,
+            firstName: data.firstName,
+            lastName: data.lastName,
+          });
+        }
+      })
+    );
   }
 
   logout(): void {
@@ -99,6 +118,7 @@ export class AuthService {
     try {
       const decoded: any = jwtDecode(token);
       const user: UserPayload = {
+        id: decoded.id || decoded.userId,
         sub: decoded.sub,
         email: decoded.email,
         firstName: decoded.firstName,
