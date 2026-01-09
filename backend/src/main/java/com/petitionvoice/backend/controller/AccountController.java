@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+import com.petitionvoice.backend.dto.User.UserUpdateRequest;
 @RestController
 @RequestMapping(path="/api/accounts")
 @SecurityRequirement(name = "authorization")
@@ -44,5 +44,10 @@ public class AccountController {
     public ResponseEntity<String> deleteAllUsers() {
         userService.deleteAllUsers();
         return new ResponseEntity<>("All users have been deleted.", HttpStatus.OK);
+    }
+    @PutMapping(path="/{id}")
+    public ResponseEntity<UserResponse> updateUser(@PathVariable Integer id, @RequestBody UserUpdateRequest request) {
+        UserResponse updatedUser = userService.updateUser(id, request);
+        return new ResponseEntity<>(updatedUser, HttpStatus.OK);
     }
 }

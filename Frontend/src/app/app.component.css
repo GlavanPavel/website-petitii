@@ -114,12 +114,15 @@ nav a.active {
 }
 
 .dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
   background-color: #f8f9fa;
   padding: 15px;
   font-size: 1rem;
   font-weight: 700;
   border-bottom: 1px solid #eee;
-  text-align: center;
   color: #444;
 }
 
@@ -145,6 +148,7 @@ nav a.active {
 .text-group {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .label {
@@ -230,4 +234,77 @@ footer img {
 footer p:last-child {
   margin: 0px 0px 2px 0px;
   text-align: center;
+}
+
+.icon-btn-edit {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn-edit:hover {
+  background-color: #e0e0e0;
+  color: var(--important-text-color);
+}
+
+.icon-btn-edit mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.edit-input {
+  font-size: 0.95rem;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 90%;
+  margin-top: 2px;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #555;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+  padding-top: 10px;
+  border-top: 1px dashed #eee;
+}
+
+.save-btn,
+.cancel-btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.save-btn {
+  background-color: rgb(129, 159, 39);
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: rgb(112, 138, 33);
+}
+
+.cancel-btn {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background-color: #bdbdbd;
 }

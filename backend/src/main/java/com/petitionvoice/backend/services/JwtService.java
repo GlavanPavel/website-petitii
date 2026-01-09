@@ -46,6 +46,7 @@ public class JwtService {
             User user = securityUser.getUserEntity();
 
             if (user != null) {
+                extraClaims.put("id", user.getId());
                 extraClaims.put("firstName", user.getFirst_name());
                 extraClaims.put("lastName", user.getLast_name());
                 extraClaims.put("email", securityUser.getUsername());
@@ -53,6 +54,7 @@ public class JwtService {
                 if (user.getRole() != null) {
                     extraClaims.put("role", user.getRole().name());
                 }
+
             }
         } else {
             subject = userDetails.getUsername();
