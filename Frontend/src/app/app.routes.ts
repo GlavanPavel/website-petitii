@@ -6,7 +6,6 @@ import { LoginPageComponent } from './core/login-register-page/login-page.compon
 import { CreatePetitionPageComponent } from './core/create-petition-page/create-petition-page.component';
 import { AuthGuard } from './services/guards/auth.guard';
 import { UnauthorizedAccessPageComponent } from './core/unauthorized-access-page/unauthorized-access-page.component';
-// 1. Importă componenta (verifică dacă calea de mai jos corespunde cu structura ta de foldere)
 import { UserDashboardPageComponent } from './core/user-dashboard-page/user-dashboard-page.component';
 
 export const routes: Routes = [

@@ -18,11 +18,7 @@ import { FormsModule } from '@angular/forms';
 import { UserDashboardPageComponent } from './core/user-dashboard-page/user-dashboard-page.component';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    // 2. ADAUGĂ COMPONENTA AICI
-    UserDashboardPageComponent,
-  ],
+  declarations: [AppComponent, UserDashboardPageComponent],
   imports: [
     BrowserModule,
     CoreModule,
