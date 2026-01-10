@@ -13,17 +13,17 @@ import {
 import { JwtInterceptor } from './services/interceptors/jwt.interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
-
 import { FormsModule } from '@angular/forms';
 
+import { UserDashboardPageComponent } from './core/user-dashboard-page/user-dashboard-page.component';
+
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, UserDashboardPageComponent],
   imports: [
     BrowserModule,
     CoreModule,
     RouterModule.forRoot(routes),
     FormsModule,
-
     MatIconModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot({
