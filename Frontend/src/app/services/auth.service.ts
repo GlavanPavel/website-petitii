@@ -134,4 +134,8 @@ export class AuthService {
       this.currentUserSubject.next(null);
     }
   }
+
+  getCurrentUserValue() : UserPayload | null{
+    return this.currentUserSubject.value;
+  }
 }
