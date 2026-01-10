@@ -23,14 +23,14 @@ public class PetitionController {
     }
 
     @GetMapping
-    public ResponseEntity<List<PetitionResponse>> getAllPetitions(
+    public ResponseEntity<Page<PetitionResponse>> getAllPetitions(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) List<String> categories,
             @RequestParam(required = false) String orderBy,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
-        return ResponseEntity.ok((petitionService.getAllPetitions(keyword, categories, orderBy, page, size)).getContent());
+        return ResponseEntity.ok(petitionService.getAllPetitions(keyword, categories, orderBy, page, size));
     }
 
     @GetMapping("/{id}/details")

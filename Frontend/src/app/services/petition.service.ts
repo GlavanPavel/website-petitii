@@ -8,6 +8,7 @@ import {
   PetitionUpdateRequest,
   PetitionFeedbackRequest,
 } from './models/petition.model';
+import { Page } from './models/page.model';
 
 @Injectable({
   providedIn: 'root',
@@ -25,8 +26,9 @@ export class PetitionService {
     categories?: string[];
     orderBy?: string;
     page?: number;
-    size?: number;
-  }): Observable<PetitionResponse[]> {
+    size?: number; 
+  }): Observable<Page<PetitionResponse>> {
+
     let params = new HttpParams();
     if (filters?.keyword) params = params.append('keyword', filters.keyword);
 
@@ -44,7 +46,7 @@ export class PetitionService {
     if (filters?.size !== undefined)
       params = params.append('size', filters.size.toString());
 
-    return this.http.get<PetitionResponse[]>(this.apiUrl, { params });
+    return this.http.get<Page<PetitionResponse>>(this.apiUrl, { params });
   }
 
   // GET /api/petitions/{id}/details

@@ -18,6 +18,8 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
 
     @Query("""
         SELECT p FROM AddedPetition p
+        LEFT JOIN FETCH p.creator u
+        LEFT JOIN FETCH u.userDetails
         WHERE (:keyword IS NULL OR
                 LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                 LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
@@ -35,6 +37,8 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
     //+1 to avoid division by 0 for petitions created today
     @Query("""
         SELECT p FROM AddedPetition p
+        LEFT JOIN FETCH p.creator u
+        LEFT JOIN FETCH u.userDetails
         WHERE (:keyword IS NULL OR
                 LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                 LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
@@ -53,6 +57,8 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
     //near goal = number of signatures raised reported to number of signatures needed
     @Query("""
             SELECT p FROM AddedPetition p
+            LEFT JOIN FETCH p.creator u
+            LEFT JOIN FETCH u.userDetails
             WHERE (:keyword IS NULL OR
                     LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                     LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))
@@ -70,6 +76,8 @@ public interface PetitionRepository extends JpaRepository<AddedPetition, Integer
     //least signed = number of signatures raised reported to number of signatures needed
     @Query("""
             SELECT p FROM AddedPetition p
+            LEFT JOIN FETCH p.creator u
+            LEFT JOIN FETCH u.userDetails
             WHERE (:keyword IS NULL OR
                     LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR
                     LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%')))

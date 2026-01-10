@@ -31,7 +31,19 @@ export class AuthService {
   public currentUser$ = this.currentUserSubject.asObservable();
 
   constructor(private http: HttpClient, private router: Router) {
-    this.loadUserFromToken();
+    this.checkInitialToken();
+  }
+
+   private checkInitialToken() {
+    const token = this.getToken();
+    if (token) {
+      if (this.isTokenExpired(token)) {
+        this.logout();
+      } else {
+        this.isAuthenticatedSubject.next(true);
+        this.decodeAndNotify(token);
+      }
+    }
   }
 
   register(data: RegisterRequest): Observable<any> {
@@ -102,15 +114,6 @@ export class AuthService {
       return now > expirationDate;
     } catch (e) {
       return true;
-    }
-  }
-
-  private loadUserFromToken(): void {
-    const token = this.getToken();
-    if (token && !this.isTokenExpired(token)) {
-      this.decodeAndNotify(token);
-    } else {
-      this.currentUserSubject.next(null);
     }
   }
 
