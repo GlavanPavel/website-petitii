@@ -308,3 +308,29 @@ footer p:last-child {
 .cancel-btn:hover {
   background-color: #bdbdbd;
 }
+.dashboard-btn-full {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background-color: rgb(129, 159, 39);
+  color: white !important;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+
+  margin-bottom: 10px;
+  transition: background-color 0.2s;
+}
+
+.dashboard-btn-full:hover {
+  background-color: rgb(110, 135, 33);
+  color: white !important;
+}
