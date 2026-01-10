@@ -38,3 +38,11 @@ export interface PetitionFeedbackRequest {
   state: PetitionState;
   feedback: string;
 }
+
+export interface PetitionSignRequest{
+  firstName: string;
+  lastName: string;
+  email: string;
+  telephone: string;
+  idPetition: number;
+}

@@ -7,8 +7,10 @@ import {
   PetitionCreateRequest,
   PetitionUpdateRequest,
   PetitionFeedbackRequest,
+  PetitionSignRequest,
 } from './models/petition.model';
 import { Page } from './models/page.model';
+import { UserResponse } from './models/user.model';
 
 @Injectable({
   providedIn: 'root',
@@ -17,6 +19,8 @@ export class PetitionService {
   private apiUrl = 'http://localhost:8079/api/petitions';
 
   private userApiUrl = 'http://localhost:8079/api/users';
+  
+  private userAccountApiUrl = 'http://localhost:8079/api/accounts'
 
   constructor(private http: HttpClient) {}
 
@@ -72,8 +76,8 @@ export class PetitionService {
   }
 
   // POST /api/petitions/{id}/signatures
-  signPetition(id: number): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/${id}/signatures`, {});
+  signPetition(id: number, data: PetitionSignRequest): Observable<String> {
+    return this.http.post(`${this.apiUrl}/${id}/signatures`, data, { responseType: 'text'});
   }
 
   // POST /api/petitions/{id}/feedback
@@ -112,4 +116,11 @@ export class PetitionService {
   getUserStatistics(userId: number): Observable<any> {
     return this.http.get<any>(`${this.userApiUrl}/${userId}/statistics`);
   }
+
+
+  // GET /api/accounts/{id}
+  getUserById(id: number): Observable<UserResponse>{
+   return this.http.get<UserResponse>(`${this.userAccountApiUrl}/${id}`); 
+  }
+
 }
