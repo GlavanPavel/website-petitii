@@ -80,4 +80,19 @@ export class UserDashboardPageComponent implements OnInit {
   setActiveTab(tab: 'signed' | 'created') {
     this.activeTab = tab;
   }
+
+  getStatusClass(state: string): string {
+    switch (state) {
+      case 'PENDING':
+        return 'badge-pending';
+      case 'APPROVED':
+        return 'badge-approved';
+      case 'REJECTED':
+        return 'badge-rejected';
+      case 'COMPLETED':
+        return 'badge-completed';
+      default:
+        return '';
+    }
+  }
 }

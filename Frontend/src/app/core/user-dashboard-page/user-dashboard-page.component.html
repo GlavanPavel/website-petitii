@@ -125,7 +125,12 @@
                       <span class="petition-cat">{{ petition.category }}</span>
                       <h3 class="petition-title">{{ petition.title }}</h3>
                     </div>
-                    <div class="status-badge badge-created">My Petition</div>
+                    <div
+                      class="status-badge"
+                      [ngClass]="getStatusClass(petition.state)"
+                    >
+                      {{ petition.state }}
+                    </div>
                   </div>
                 </div>
               </div>
