@@ -3,6 +3,7 @@ import { PetitionResponse } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
 import { FormControl } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
+import { Page } from '../../services/models/page.model';
 
 @Component({
   selector: 'app-view-petitions-page',
@@ -37,8 +38,7 @@ export class ViewPetitionsPageComponent implements OnInit {
     });
   }
 
-  loadPetitions() {
-    //obtain selected categories
+    loadPetitions() {
     const categories = this.selectedCategoriesControl.value;
 
     this.petitionService.getAllPetitions({
@@ -48,10 +48,12 @@ export class ViewPetitionsPageComponent implements OnInit {
       page: this.page,
       size: this.size
     }).subscribe({
-      next: (petitions) => {
-        this.petitions = petitions;
-        //next page is not empty only if actual page is full
-        this.hasNext = petitions.length === this.size;
+      next: (pageData: Page<PetitionResponse>) => {
+        this.petitions = pageData.content;
+        
+        this.hasNext = !pageData.last; 
+        
+        console.log(`Total pagini: ${pageData.totalPages}`);
       },
       error: (err) => {
         this.petitions = [];
