@@ -34,8 +34,37 @@
         </div>
 
         <div class="activity-section">
-          <h2>Recent Activity</h2>
-          <div class="empty-state">No recent activity recorded.</div>
+          <h2>Recent Activity (Signed Petitions)</h2>
+
+          <div *ngIf="isLoadingActivity" class="loading-activity">
+            Loading...
+          </div>
+
+          <div
+            *ngIf="
+              !isLoadingActivity && signedPetitions.length > 0;
+              else noActivity
+            "
+          >
+            <div class="petition-list">
+              <div
+                *ngFor="let petition of signedPetitions"
+                class="petition-item"
+              >
+                <div class="petition-info">
+                  <span class="petition-cat">{{ petition.category }}</span>
+                  <h3 class="petition-title">{{ petition.title }}</h3>
+                </div>
+                <div class="status-badge">Signed</div>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noActivity>
+            <div *ngIf="!isLoadingActivity" class="empty-state">
+              No recent activity recorded.
+            </div>
+          </ng-template>
         </div>
       </ng-container>
 

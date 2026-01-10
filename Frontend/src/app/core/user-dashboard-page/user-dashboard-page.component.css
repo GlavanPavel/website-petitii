@@ -154,3 +154,86 @@
     grid-template-columns: 1fr;
   }
 }
+
+.activity-section {
+  margin-top: 20px;
+}
+
+.activity-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #444;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.petition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.petition-item {
+  background: white;
+  border: 1px solid #eee;
+  padding: 15px 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid #005bea;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s;
+}
+
+.petition-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.petition-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.petition-cat {
+  font-size: 0.75rem;
+  color: #999;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.petition-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.status-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.empty-state {
+  background-color: #f9fafb;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.loading-activity {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
