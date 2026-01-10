@@ -23,6 +23,8 @@ export class UserDashboardPageComponent implements OnInit {
   isLoadingActivity: boolean = false;
   activeTab: 'signed' | 'created' = 'signed';
 
+  expandedPetitionId: number | null = null;
+
   constructor(
     private authService: AuthService,
     private petitionService: PetitionService
@@ -79,6 +81,20 @@ export class UserDashboardPageComponent implements OnInit {
 
   setActiveTab(tab: 'signed' | 'created') {
     this.activeTab = tab;
+    this.expandedPetitionId = null;
+  }
+
+  toggleDetails(id: number) {
+    if (this.expandedPetitionId === id) {
+      this.expandedPetitionId = null;
+    } else {
+      this.expandedPetitionId = id;
+    }
+  }
+
+  getProgress(current: number, goal: number): number {
+    if (!goal || goal === 0) return 0;
+    return Math.min(Math.round((current / goal) * 100), 100);
   }
 
   getStatusClass(state: string): string {

@@ -99,13 +99,55 @@
                 <div class="petition-list">
                   <div
                     *ngFor="let petition of signedPetitions"
-                    class="petition-item signed-border"
+                    class="petition-wrapper"
                   >
-                    <div class="petition-info">
-                      <span class="petition-cat">{{ petition.category }}</span>
-                      <h3 class="petition-title">{{ petition.title }}</h3>
+                    <div
+                      class="petition-item signed-border"
+                      (click)="toggleDetails(petition.id)"
+                      [class.expanded]="expandedPetitionId === petition.id"
+                    >
+                      <div class="petition-info">
+                        <span class="petition-cat">{{
+                          petition.category
+                        }}</span>
+                        <h3 class="petition-title">{{ petition.title }}</h3>
+                      </div>
+                      <div class="status-badge badge-signed">Signed</div>
                     </div>
-                    <div class="status-badge badge-signed">Signed</div>
+
+                    <div
+                      *ngIf="expandedPetitionId === petition.id"
+                      class="petition-details signed-details-border"
+                    >
+                      <p class="detail-description">
+                        {{ petition.description }}
+                      </p>
+
+                      <div class="detail-stats">
+                        <div class="detail-stat-row">
+                          <span class="detail-label">Signatures:</span>
+                          <span class="detail-value"
+                            >{{ petition.currentSignatures }} /
+                            {{ petition.goal }}</span
+                          >
+                        </div>
+                        <div class="mini-progress-bg">
+                          <div
+                            class="mini-progress-fill fill-blue"
+                            [style.width.%]="
+                              getProgress(
+                                petition.currentSignatures,
+                                petition.goal
+                              )
+                            "
+                          ></div>
+                        </div>
+                        <div class="detail-date">
+                          Expires on:
+                          {{ petition.expirationDate | date : "mediumDate" }}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -119,17 +161,60 @@
                 <div class="petition-list">
                   <div
                     *ngFor="let petition of createdPetitions"
-                    class="petition-item created-border"
+                    class="petition-wrapper"
                   >
-                    <div class="petition-info">
-                      <span class="petition-cat">{{ petition.category }}</span>
-                      <h3 class="petition-title">{{ petition.title }}</h3>
-                    </div>
                     <div
-                      class="status-badge"
-                      [ngClass]="getStatusClass(petition.state)"
+                      class="petition-item created-border"
+                      (click)="toggleDetails(petition.id)"
+                      [class.expanded]="expandedPetitionId === petition.id"
                     >
-                      {{ petition.state }}
+                      <div class="petition-info">
+                        <span class="petition-cat">{{
+                          petition.category
+                        }}</span>
+                        <h3 class="petition-title">{{ petition.title }}</h3>
+                      </div>
+
+                      <div
+                        class="status-badge"
+                        [ngClass]="getStatusClass(petition.state)"
+                      >
+                        {{ petition.state }}
+                      </div>
+                    </div>
+
+                    <div
+                      *ngIf="expandedPetitionId === petition.id"
+                      class="petition-details created-details-border"
+                    >
+                      <p class="detail-description">
+                        {{ petition.description }}
+                      </p>
+
+                      <div class="detail-stats">
+                        <div class="detail-stat-row">
+                          <span class="detail-label">Signatures:</span>
+                          <span class="detail-value"
+                            >{{ petition.currentSignatures }} /
+                            {{ petition.goal }}</span
+                          >
+                        </div>
+                        <div class="mini-progress-bg">
+                          <div
+                            class="mini-progress-fill fill-red"
+                            [style.width.%]="
+                              getProgress(
+                                petition.currentSignatures,
+                                petition.goal
+                              )
+                            "
+                          ></div>
+                        </div>
+                        <div class="detail-date">
+                          Expires on:
+                          {{ petition.expirationDate | date : "mediumDate" }}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
