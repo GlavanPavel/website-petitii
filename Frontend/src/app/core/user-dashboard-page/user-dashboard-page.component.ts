@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthService, UserPayload } from '../../services/auth.service';
-import { PetitionService } from '../../services/petition.service'; // Importăm serviciul tău
-import { PetitionResponse } from '../../services/models/petition.model'; // Importăm modelul
+import { PetitionService } from '../../services/petition.service';
+import { PetitionResponse } from '../../services/models/petition.model';
 
 @Component({
   selector: 'app-user-dashboard-page',
@@ -14,7 +14,14 @@ export class UserDashboardPageComponent implements OnInit {
   currentUser$: Observable<UserPayload | null>;
 
   signedPetitions: PetitionResponse[] = [];
+  createdPetitions: PetitionResponse[] = [];
+
+  stats: any = { signedPetitionsCount: 0, createdPetitionsCount: 0 };
+  signedPercent: number = 0;
+  createdPercent: number = 0;
+
   isLoadingActivity: boolean = false;
+  activeTab: 'signed' | 'created' = 'signed';
 
   constructor(
     private authService: AuthService,
@@ -26,23 +33,51 @@ export class UserDashboardPageComponent implements OnInit {
   ngOnInit(): void {
     this.currentUser$.subscribe((user) => {
       if (user && user.id) {
-        this.fetchSignedPetitions(user.id);
+        this.fetchAllData(user.id);
       }
     });
   }
 
-  fetchSignedPetitions(userId: number) {
+  fetchAllData(userId: number) {
     this.isLoadingActivity = true;
+
+    this.petitionService.getUserStatistics(userId).subscribe({
+      next: (data) => {
+        this.stats = data;
+        this.calculatePercentages();
+      },
+      error: (err) => console.error('Stats error:', err),
+    });
 
     this.petitionService.getSignedPetitions(userId).subscribe({
       next: (data) => {
         this.signedPetitions = data;
-        this.isLoadingActivity = false;
+        this.petitionService.getSubmittedPetitions(userId).subscribe({
+          next: (createdData) => {
+            this.createdPetitions = createdData;
+            this.isLoadingActivity = false;
+          },
+        });
       },
-      error: (err) => {
-        console.error('Error fetching activity:', err);
-        this.isLoadingActivity = false;
-      },
+      error: () => (this.isLoadingActivity = false),
     });
+  }
+
+  calculatePercentages() {
+    const signed = this.stats.signedPetitionsCount || 0;
+    const created = this.stats.createdPetitionsCount || 0;
+    const total = signed + created;
+
+    if (total > 0) {
+      this.signedPercent = Math.round((signed / total) * 100);
+      this.createdPercent = Math.round((created / total) * 100);
+    } else {
+      this.signedPercent = 0;
+      this.createdPercent = 0;
+    }
+  }
+
+  setActiveTab(tab: 'signed' | 'created') {
+    this.activeTab = tab;
   }
 }

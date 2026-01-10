@@ -13,10 +13,8 @@ import {
   providedIn: 'root',
 })
 export class PetitionService {
-  // URL-ul pentru petiții
   private apiUrl = 'http://localhost:8079/api/petitions';
 
-  // (NOU) URL-ul pentru utilizatori (UserActivityController)
   private userApiUrl = 'http://localhost:8079/api/users';
 
   constructor(private http: HttpClient) {}
@@ -102,5 +100,14 @@ export class PetitionService {
     return this.http.get<PetitionResponse[]>(
       `${this.userApiUrl}/${userId}/signed-petitions`
     );
+  }
+  //  GET /api/users/{id}/submitted-petitions
+  getSubmittedPetitions(userId: number): Observable<PetitionResponse[]> {
+    return this.http.get<PetitionResponse[]>(
+      `${this.userApiUrl}/${userId}/submitted-petitions`
+    );
+  }
+  getUserStatistics(userId: number): Observable<any> {
+    return this.http.get<any>(`${this.userApiUrl}/${userId}/statistics`);
   }
 }
