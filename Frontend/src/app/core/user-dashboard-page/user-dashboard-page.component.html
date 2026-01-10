@@ -1,1 +1,50 @@
-<p>user-dashboard-page works!</p>
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <body>
+    <div class="dashboard-container">
+      <ng-container *ngIf="currentUser$ | async as user; else loadingTemplate">
+        <header class="dashboard-header">
+          <div class="avatar-circle">
+            {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+          </div>
+
+          <div class="header-text">
+            <h1>Hello, {{ user.firstName }}!</h1>
+            <p>Welcome to your profile!</p>
+          </div>
+        </header>
+
+        <div class="info-grid">
+          <div class="info-card accent-blue">
+            <span class="label">Full Name</span>
+            <span class="value">{{ user.firstName }} {{ user.lastName }}</span>
+          </div>
+
+          <div class="info-card accent-green">
+            <span class="label">Email</span>
+            <span class="value email-value">{{ user.email }}</span>
+          </div>
+
+          <div class="info-card accent-orange">
+            <span class="label">User ID</span>
+            <span class="value">#{{ user.id }}</span>
+          </div>
+        </div>
+
+        <div class="activity-section">
+          <h2>Recent Activity</h2>
+          <div class="empty-state">No recent activity recorded.</div>
+        </div>
+      </ng-container>
+
+      <ng-template #loadingTemplate>
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading data...</p>
+        </div>
+      </ng-template>
+    </div>
+  </body>
+</html>
