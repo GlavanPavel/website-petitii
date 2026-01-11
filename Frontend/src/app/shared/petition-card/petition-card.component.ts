@@ -25,7 +25,7 @@ export class PetitionCardComponent {
           minWidth: '80vw',
           maxHeight: '90vh',
           data: {
-            id: this.petition.id,
+            id: this.petition.id ,
             title: this.petition.title,
             img: '/img/implicit_petition_picture.jpg',
             category: this.petition.category,
