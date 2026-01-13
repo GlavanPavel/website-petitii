@@ -32,7 +32,7 @@ export class LandingPageComponent implements OnInit {
       size: 8
     }).subscribe({
       next: (petitions) => this.petitions = petitions,
-      error: (err) => {
+      error: () => {
         this.petitions = [];
         this.toastr.error('Error getting petitions');
       }

@@ -18,7 +18,10 @@ import { ToastrModule } from 'ngx-toastr';
   imports: [
     BrowserModule,
     CoreModule,
-    RouterModule.forRoot(routes),
+    RouterModule.forRoot(routes, {
+      scrollPositionRestoration: 'top',
+      anchorScrolling: 'enabled'
+    }),
     MatIcon,
     MatIconModule,
     BrowserAnimationsModule,

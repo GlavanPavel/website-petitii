@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PetitionDetailsDialogComponent } from '../petition-details-dialog/petition-details-dialog.component';
 import { PetitionResponse } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-petition-card',
@@ -14,21 +15,21 @@ export class PetitionCardComponent {
 
   @Input() petition!: PetitionResponse;
 
-  constructor(private dialog: MatDialog, private petitionService: PetitionService) {}
+  constructor(private dialog: MatDialog, private petitionService: PetitionService, private toastr: ToastrService) {}
 
   openDetailsDialog(){
     this.petitionService.getPetitionSignatures(this.petition.id).subscribe({
-      next: (signatures) => {
-        const count = signatures?.length ?? 0;
-
+      next: () => {
         this.dialog.open(PetitionDetailsDialogComponent, {
           minWidth: '80vw',
           maxHeight: '90vh',
+          autoFocus: false,
+          restoreFocus: false,
           data: {
             title: this.petition.title,
             img: '/img/implicit_petition_picture.jpg',
             category: this.petition.category,
-            count,
+            count: this.petition.currentSignatures,
             goal: this.petition.goal,
             description: this.petition.description,
             expirationDate: this.petition.expirationDate,
@@ -38,21 +39,7 @@ export class PetitionCardComponent {
       });
     },
     error: () => {
-      this.dialog.open(PetitionDetailsDialogComponent, {
-        minWidth: '80vw',
-        maxHeight: '90vh',
-        data: {
-          title: this.petition.title,
-          img: '/img/implicit_petition_picture.jpg',
-          category: this.petition.category,
-          count: 0,
-          goal: this.petition.goal,
-          description: this.petition.description,
-          expirationDate: this.petition.expirationDate,
-          creator: 'Creator Name',
-          creationDate: this.petition.creationDate,
-         }
-        });
+        this.toastr.error('Error getting petition details.');
       }
     });
   }
