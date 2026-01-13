@@ -26,6 +26,7 @@ export class PetitionCardComponent {
           autoFocus: false,
           restoreFocus: false,
           data: {
+            id: this.petition.id,
             title: this.petition.title,
             img: '/img/implicit_petition_picture.jpg',
             category: this.petition.category,
@@ -33,7 +34,7 @@ export class PetitionCardComponent {
             goal: this.petition.goal,
             description: this.petition.description,
             expirationDate: this.petition.expirationDate,
-            creator: 'Creator Name',
+            creator: this.petition.creatorName != null ? this.petition.creatorName : 'Unknown',
             creationDate: this.petition.creationDate,
           }
       });

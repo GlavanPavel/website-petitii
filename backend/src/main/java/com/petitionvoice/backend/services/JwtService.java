@@ -1,6 +1,7 @@
 package com.petitionvoice.backend.services;
 
 import com.petitionvoice.backend.security.SecurityUser;
+import com.petitionvoice.backend.model.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -40,7 +41,21 @@ public class JwtService {
         String subject;
 
         if (userDetails instanceof SecurityUser) {
-            subject = String.valueOf(((SecurityUser) userDetails).getId());
+            SecurityUser securityUser = (SecurityUser) userDetails;
+            subject = String.valueOf(securityUser.getId());
+            User user = securityUser.getUserEntity();
+
+            if (user != null) {
+                extraClaims.put("id", user.getId());
+                extraClaims.put("firstName", user.getFirst_name());
+                extraClaims.put("lastName", user.getLast_name());
+                extraClaims.put("email", securityUser.getUsername());
+
+                if (user.getRole() != null) {
+                    extraClaims.put("role", user.getRole().name());
+                }
+
+            }
         } else {
             subject = userDetails.getUsername();
         }

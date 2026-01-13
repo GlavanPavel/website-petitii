@@ -4,17 +4,21 @@ import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
 import { routes } from './app.routes';
-import { MatIcon } from "@angular/material/icon";
-import { MatIconModule } from "@angular/material/icon";
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { MatIconModule } from '@angular/material/icon';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptorsFromDi,
+} from '@angular/common/http';
 import { JwtInterceptor } from './services/interceptors/jwt.interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
+import { FormsModule } from '@angular/forms';
+
+import { UserDashboardPageComponent } from './core/user-dashboard-page/user-dashboard-page.component';
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
+  declarations: [AppComponent, UserDashboardPageComponent],
   imports: [
     BrowserModule,
     CoreModule,
@@ -22,20 +26,20 @@ import { ToastrModule } from 'ngx-toastr';
       scrollPositionRestoration: 'top',
       anchorScrolling: 'enabled'
     }),
-    MatIcon,
+    FormsModule,
     MatIconModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot({
       positionClass: 'toast-bottom-center',
       timeOut: 3000,
       preventDuplicates: true,
-      closeButton: true
+      closeButton: true,
     }),
   ],
-  providers : [
+  providers: [
     provideHttpClient(withInterceptorsFromDi()),
-    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }
+    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
 export class AppModule {}

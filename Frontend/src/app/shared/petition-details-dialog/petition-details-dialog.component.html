@@ -34,12 +34,11 @@
             </div>
         </div>
     </div>
-    <button>
-    Sign Petition
-    <mat-icon class="material-symbols-outlined">edit_note</mat-icon>
-    </button>
+    
     <div class="sign-form">
-        <form [formGroup]="signForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="signForm" (ngSubmit)="onSubmit()">
+        
+        <div *ngIf="!authService.isLoggedIn()">
             <div>
                 <label>First Name:</label><br>
                 <input type="text" formControlName="firstName">
@@ -56,6 +55,18 @@
                 <label>Phone:</label><br>
                 <input type="text" formControlName="phone">
             </div>
-        </form>
-    </div>
+        </div>
+
+        <div *ngIf="authService.isLoggedIn()" class="logged-in-info">
+            <p>You will sign this petition as: 
+                <strong>{{authService.getCurrentUserValue()?.firstName}} {{authService.getCurrentUserValue()?.lastName}}</strong>
+            </p>
+        </div>
+
+        <button type="submit" [disabled]="!authService.isLoggedIn() && signForm.invalid">
+            Sign Petition
+            <mat-icon class="material-symbols-outlined">edit_note</mat-icon>
+        </button>
+
+    </form>
 </div>

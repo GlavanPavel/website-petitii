@@ -11,7 +11,8 @@ import com.petitionvoice.backend.repository.UserRepository;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
-
+import com.petitionvoice.backend.dto.User.UserUpdateRequest;
+import com.petitionvoice.backend.model.User; // Asigură-te că e importat
 @Service
 public class UserService {
     private final UserRepository userRepository;
@@ -49,5 +50,21 @@ public class UserService {
         userRepository.deleteAll();
         userRepository.flush();
         entityManager.createNativeQuery("ALTER TABLE user AUTO_INCREMENT = 1").executeUpdate();
+    }
+    public UserResponse updateUser(Integer id, UserUpdateRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("user not fuond with id: " + id));
+
+        if (request.getFirstName() != null && !request.getFirstName().isEmpty()) {
+            user.setFirst_name(request.getFirstName());
+        }
+
+        if (request.getLastName() != null && !request.getLastName().isEmpty()) {
+            user.setLast_name(request.getLastName());
+        }
+
+        User updatedUser = userRepository.save(user);
+
+        return userMapper.toUserResponse(updatedUser);
     }
 }

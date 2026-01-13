@@ -20,15 +20,112 @@
     </a>
   </div>
 
-  <a
-    id="account"
-    routerLink="/login"
-    routerLinkActive="active"
-    class="menu-item"
+  <div
+    class="account-area"
+    *ngIf="currentUser$ | async as user; else loginTemplate"
   >
-    LOGIN
-    <mat-icon class="material-symbols-outlined">account_circle</mat-icon>
-  </a>
+    <div class="user-profile-wrapper">
+      <button
+        class="signed-in-btn"
+        (click)="toggleUserMenu()"
+        [class.active]="showUserDetails"
+      >
+        <mat-icon class="user-icon">account_circle</mat-icon>
+
+        <span class="btn-text">{{ user.firstName }}</span>
+
+        <mat-icon class="arrow-icon">{{
+          showUserDetails ? "expand_less" : "expand_more"
+        }}</mat-icon>
+      </button>
+
+      <div class="dropdown-card" *ngIf="showUserDetails">
+        <div class="dropdown-header">
+          <span>Account Details</span>
+          <button
+            *ngIf="!isEditMode"
+            (click)="enableEdit(user)"
+            class="icon-btn-edit"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+
+        <div class="dropdown-content">
+          <div class="detail-row">
+            <mat-icon class="detail-icon">badge</mat-icon>
+            <div class="text-group">
+              <span class="label">First Name</span>
+              <span *ngIf="!isEditMode" class="value">{{
+                user.firstName
+              }}</span>
+              <input
+                *ngIf="isEditMode"
+                type="text"
+                [(ngModel)]="editFirstName"
+                class="edit-input"
+              />
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <mat-icon class="detail-icon">badge</mat-icon>
+            <div class="text-group">
+              <span class="label">Last Name</span>
+              <span *ngIf="!isEditMode" class="value">{{ user.lastName }}</span>
+              <input
+                *ngIf="isEditMode"
+                type="text"
+                [(ngModel)]="editLastName"
+                class="edit-input"
+              />
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <mat-icon class="detail-icon">email</mat-icon>
+            <div class="text-group">
+              <span class="label">Email Address</span>
+              <span class="value">{{ user.email }}</span>
+            </div>
+          </div>
+
+          <div class="edit-actions" *ngIf="isEditMode">
+            <button (click)="saveChanges(user)" class="save-btn">Save</button>
+            <button (click)="cancelEdit()" class="cancel-btn">Cancel</button>
+          </div>
+        </div>
+
+        <div class="dropdown-footer">
+          <a
+            routerLink="/user-dashboard"
+            class="dashboard-btn-full"
+            (click)="showUserDetails = false"
+          >
+            USER DASHBOARD
+            <mat-icon>dashboard</mat-icon>
+          </a>
+
+          <button (click)="logout()" class="logout-btn-full">
+            LOGOUT
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loginTemplate>
+    <a
+      id="account"
+      routerLink="/login"
+      routerLinkActive="active"
+      class="menu-item"
+    >
+      LOGIN
+      <mat-icon class="material-symbols-outlined">account_circle</mat-icon>
+    </a>
+  </ng-template>
 </nav>
 
 <main class="main">

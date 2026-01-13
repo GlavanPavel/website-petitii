@@ -8,9 +8,8 @@ describe('UserDashboardPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserDashboardPageComponent]
-    })
-    .compileComponents();
+      imports: [UserDashboardPageComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(UserDashboardPageComponent);
     component = fixture.componentInstance;
