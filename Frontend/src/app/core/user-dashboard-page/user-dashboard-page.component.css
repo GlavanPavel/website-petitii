@@ -456,3 +456,34 @@
 .btn-edit-rejected:hover {
   background-color: #e36a02;
 }
+
+.feedback-alert {
+  background-color: #fff5f5;
+  border-left: 4px solid #dc3545;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  border: 1px solid #ffebeb;
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #dc3545;
+}
+
+.feedback-header strong {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.feedback-text {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
