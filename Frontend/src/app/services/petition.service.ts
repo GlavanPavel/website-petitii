@@ -84,8 +84,10 @@ export class PetitionService {
   submitFeedback(
     id: number,
     feedback: PetitionFeedbackRequest
-  ): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/${id}/feedback`, feedback);
+  ): Observable<string> {
+    return this.http.post(`${this.apiUrl}/${id}/feedback`, feedback, {
+      responseType: 'text'
+    });
   }
 
   // PUT /api/petitions/{id}
@@ -123,4 +125,13 @@ export class PetitionService {
    return this.http.get<UserResponse>(`${this.userAccountApiUrl}/${id}`); 
   }
 
+  // POST /api/petitions/{id}/image
+  uploadImage(petitionId: number, file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('file', file); 
+
+    return this.http.post(`${this.apiUrl}/${petitionId}/image`, formData, {
+      responseType: 'text'
+    });
+  }
 }

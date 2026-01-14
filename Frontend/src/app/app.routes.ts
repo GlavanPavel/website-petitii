@@ -7,6 +7,8 @@ import { CreatePetitionPageComponent } from './core/create-petition-page/create-
 import { AuthGuard } from './services/guards/auth.guard';
 import { UnauthorizedAccessPageComponent } from './core/unauthorized-access-page/unauthorized-access-page.component';
 import { UserDashboardPageComponent } from './core/user-dashboard-page/user-dashboard-page.component';
+import { AdminDashboardComponent } from './core/admin-dashboard-page/admin-dashboard-page.component';
+import { AdminGuard } from './services/guards/admin.guard';
 
 export const routes: Routes = [
   { path: 'home', component: LandingPageComponent },
@@ -29,4 +31,11 @@ export const routes: Routes = [
   },
 
   { path: 'unauthorized-access', component: UnauthorizedAccessPageComponent },
+
+  {
+    path: 'admin-dashboard',
+    component: AdminDashboardComponent,
+    canActivate: [AdminGuard]
+  }
+
 ];

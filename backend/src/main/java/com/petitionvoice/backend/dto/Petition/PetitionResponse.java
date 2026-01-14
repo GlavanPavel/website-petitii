@@ -20,4 +20,5 @@ public class PetitionResponse {
     private Date expirationDate;
     private String creatorName;
     private String feedback;
+    private String imageUrl;
 }

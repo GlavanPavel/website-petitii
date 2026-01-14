@@ -14,3 +14,16 @@ export interface UserResponse {
     telephone?: string;
   };
 }
+
+export interface UserResponse{
+  id: number;
+  firstName: string;
+  lastName: string;
+  role: Role;
+  userDetails?: {
+    id: number;
+    email: string;
+    telephone?: string;
+  };
+}
+
