@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { AuthService, UserPayload } from '../../services/auth.service';
 import { PetitionService } from '../../services/petition.service';
 import { PetitionResponse } from '../../services/models/petition.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-dashboard-page',
@@ -21,13 +22,15 @@ export class UserDashboardPageComponent implements OnInit {
   createdPercent: number = 0;
 
   isLoadingActivity: boolean = false;
-  activeTab: 'signed' | 'created' = 'signed';
+
+  activeTab: 'signed' | 'pending' | 'approved' | 'rejected' = 'signed';
 
   expandedPetitionId: number | null = null;
 
   constructor(
     private authService: AuthService,
-    private petitionService: PetitionService
+    private petitionService: PetitionService,
+    private router: Router
   ) {
     this.currentUser$ = this.authService.currentUser$;
   }
@@ -78,10 +81,14 @@ export class UserDashboardPageComponent implements OnInit {
       this.createdPercent = 0;
     }
   }
-
-  setActiveTab(tab: 'signed' | 'created') {
+  setActiveTab(tab: 'signed' | 'pending' | 'approved' | 'rejected') {
     this.activeTab = tab;
     this.expandedPetitionId = null;
+  }
+  get filteredCreatedPetitions(): PetitionResponse[] {
+    if (this.activeTab === 'signed') return [];
+    const targetStatus = this.activeTab.toUpperCase();
+    return this.createdPetitions.filter((p) => p.state === targetStatus);
   }
 
   toggleDetails(id: number) {
@@ -90,6 +97,12 @@ export class UserDashboardPageComponent implements OnInit {
     } else {
       this.expandedPetitionId = id;
     }
+  }
+
+  editRejectedPetition(petition: any) {
+    this.router.navigate(['/create-petition'], {
+      state: { petitionData: petition },
+    });
   }
 
   getProgress(current: number, goal: number): number {

@@ -26,7 +26,7 @@ export class PetitionCardComponent {
           autoFocus: false,
           restoreFocus: false,
           data: {
-            id: this.petition.id,
+            id: this.petition.id ,
             title: this.petition.title,
             img: this.petition.imageUrl ? this.petition.imageUrl : '/img/implicit_petition_picture.jpg',
             category: this.petition.category,

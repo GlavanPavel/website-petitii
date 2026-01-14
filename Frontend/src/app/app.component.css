@@ -1,5 +1,7 @@
 nav {
   position: sticky;
+  top: 0;
+  width: 100%;
   padding: 20px 0;
   gap: 20px;
   display: flex;
@@ -10,6 +12,7 @@ nav {
   color: var(--text-color);
   font-weight: bold;
   z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 nav div.nav-left {

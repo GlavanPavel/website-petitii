@@ -430,3 +430,29 @@
   text-align: right;
   margin-top: -5px;
 }
+
+.action-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.btn-edit-rejected {
+  background-color: #fd7e14;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-edit-rejected:hover {
+  background-color: #e36a02;
+}

@@ -31,7 +31,12 @@ export class LandingPageComponent implements OnInit {
       orderBy: this.activeOrder,
       size: 8
     }).subscribe({
-      next: (pageData) => this.petitions = pageData.content,
+      next: (pageData) => {
+        this.petitions = pageData.content.filter(
+          p => p.state === 'APPROVED');
+
+      },
+      
       error: (err) => {
         this.petitions = [];
         this.toastr.error('Error getting petitions');

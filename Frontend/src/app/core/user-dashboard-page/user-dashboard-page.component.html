@@ -24,10 +24,6 @@
             <span class="label">Email</span>
             <span class="value email-value">{{ user.email }}</span>
           </div>
-          <div class="info-card accent-orange">
-            <span class="label">User ID</span>
-            <span class="value">#{{ user.id }}</span>
-          </div>
         </div>
 
         <div class="stats-section">
@@ -82,10 +78,24 @@
             </button>
             <button
               class="tab-btn"
-              [class.active]="activeTab === 'created'"
-              (click)="setActiveTab('created')"
+              [class.active]="activeTab === 'approved'"
+              (click)="setActiveTab('approved')"
             >
-              Created List
+              Approved
+            </button>
+            <button
+              class="tab-btn"
+              [class.active]="activeTab === 'pending'"
+              (click)="setActiveTab('pending')"
+            >
+              Pending
+            </button>
+            <button
+              class="tab-btn"
+              [class.active]="activeTab === 'rejected'"
+              (click)="setActiveTab('rejected')"
+            >
+              Rejected
             </button>
           </div>
 
@@ -122,7 +132,6 @@
                       <p class="detail-description">
                         {{ petition.description }}
                       </p>
-
                       <div class="detail-stats">
                         <div class="detail-stat-row">
                           <span class="detail-label">Signatures:</span>
@@ -156,11 +165,13 @@
               </ng-template>
             </div>
 
-            <div *ngIf="activeTab === 'created'">
-              <div *ngIf="createdPetitions.length > 0; else noCreated">
+            <div *ngIf="activeTab !== 'signed'">
+              <div
+                *ngIf="filteredCreatedPetitions.length > 0; else noCreatedInTab"
+              >
                 <div class="petition-list">
                   <div
-                    *ngFor="let petition of createdPetitions"
+                    *ngFor="let petition of filteredCreatedPetitions"
                     class="petition-wrapper"
                   >
                     <div
@@ -190,7 +201,6 @@
                       <p class="detail-description">
                         {{ petition.description }}
                       </p>
-
                       <div class="detail-stats">
                         <div class="detail-stat-row">
                           <span class="detail-label">Signatures:</span>
@@ -215,12 +225,26 @@
                           {{ petition.expirationDate | date : "mediumDate" }}
                         </div>
                       </div>
+
+                      <div
+                        class="action-footer"
+                        *ngIf="petition.state === 'REJECTED'"
+                      >
+                        <button
+                          class="btn-edit-rejected"
+                          (click)="editRejectedPetition(petition)"
+                        >
+                          Edit & Resubmit
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <ng-template #noCreated>
-                <div class="empty-state">No created petitions yet.</div>
+              <ng-template #noCreatedInTab>
+                <div class="empty-state">
+                  No {{ activeTab }} petitions found.
+                </div>
               </ng-template>
             </div>
           </div>

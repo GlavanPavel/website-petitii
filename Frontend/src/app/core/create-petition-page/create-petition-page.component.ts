@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { PetitionState } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
@@ -10,11 +15,9 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './create-petition-page.component.html',
-  styleUrl: './create-petition-page.component.css'
+  styleUrl: './create-petition-page.component.css',
 })
-
-export class CreatePetitionPageComponent implements OnInit{
-
+export class CreatePetitionPageComponent implements OnInit {
   petitionForm!: FormGroup;
   selectedFile: File | null = null;
   previewUrl: string | null = null;
@@ -24,15 +27,35 @@ export class CreatePetitionPageComponent implements OnInit{
     private petitionService: PetitionService,
     private router: Router
   ) {}
-  
-  ngOnInit(): void{
+
+  ngOnInit(): void {
     this.petitionForm = this.formBuilder.group({
-    title: ['', Validators.minLength(2)],
-    category: ['', Validators.required],
-    description: ['', [Validators.required, Validators.minLength(20)]],
-    goal: [100, [Validators.required, Validators.min(1)]],
-    expirationDate: ['', Validators.required]
-    }); 
+      title: ['', Validators.minLength(2)],
+      category: ['', Validators.required],
+      description: ['', [Validators.required, Validators.minLength(20)]],
+      goal: [100, [Validators.required, Validators.min(1)]],
+      expirationDate: ['', Validators.required],
+    });
+    const state = history.state;
+    if (state && state.petitionData) {
+      this.populateForm(state.petitionData);
+    }
+  }
+
+  populateForm(data: any) {
+    let formattedDate = '';
+    if (data.expirationDate) {
+      const dateObj = new Date(data.expirationDate);
+      formattedDate = dateObj.toISOString().split('T')[0];
+    }
+
+    this.petitionForm.patchValue({
+      title: data.title,
+      category: data.category,
+      description: data.description,
+      goal: data.goal,
+      expirationDate: formattedDate,
+    });
   }
 
   onFileSelected(event: any) {
@@ -84,6 +107,4 @@ export class CreatePetitionPageComponent implements OnInit{
       alert('This petition is not valid');
     }
   }
-
 }
-
