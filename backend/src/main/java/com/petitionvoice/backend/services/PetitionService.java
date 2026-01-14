@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -109,6 +110,16 @@ public class PetitionService {
             progress = ((double) petition.getCount() / petition.getGoal()) * 100;
         }
         return String.format("Progress: %.2f%% (%d/%d signatures)", progress, petition.getCount(), petition.getGoal());
+    }
+
+    public PetitionResponse getPetitionOfTheDay() {
+        Date since = new Date(System.currentTimeMillis() - 24L * 60 * 60 * 1000);
+
+        return signatureRepository.findPetitionOfTheDay(since)
+                .stream()
+                .findFirst()
+                .map(petitionMapper::toPetitionResponse)
+                .orElseThrow(() -> new RuntimeException("No petition of the day found."));
     }
 
     @Transactional

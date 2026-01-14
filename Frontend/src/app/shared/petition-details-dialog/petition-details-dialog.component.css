@@ -19,7 +19,7 @@ p {
     padding: 10px 5px;
 }
 
-img, .details-container, .category-signatures, .sign-form {
+img, .details-container, .category-signatures {
     width: 80%;
 }
 
@@ -81,20 +81,38 @@ img, .details-container, .category-signatures, .sign-form {
 button {
     margin: 20px;
     margin-bottom: 35px;
-    
+}
+
+.sign-form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
 }
 
 form {
     display: flex;
     flex-direction: column; 
     align-items: center;
-    max-width:75%;
+    width: 100%;
+    max-width: 520px;
 
     border: 2px solid var(--buttons-color);
     border-radius: 9px;
-    padding: 30px;
-    margin-bottom: 35px;
+    padding-top: 35px;
+    margin-top: 30px;
     text-align: center;
+}
+
+form > div {
+    width: 80%;
+    margin: 0 auto;
+}
+
+form label {
+    display: block;
+    text-align: left;
+    margin-bottom: 6px;
 }
 
 input {

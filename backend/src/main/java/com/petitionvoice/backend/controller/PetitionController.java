@@ -48,6 +48,11 @@ public class PetitionController {
         return ResponseEntity.ok(petitionService.getStatistics(id));
     }
 
+    @GetMapping("/petition-of-the-day")
+    public ResponseEntity<PetitionResponse> getPetitionOfTheDay() {
+        return ResponseEntity.ok(petitionService.getPetitionOfTheDay());
+    }
+
     @PostMapping
     public ResponseEntity<PetitionResponse> createPetition(
             @Valid @RequestBody PetitionCreateRequest payload

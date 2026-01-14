@@ -4,6 +4,9 @@ import { PetitionService } from '../../services/petition.service';
 import { FormControl } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Page } from '../../services/models/page.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { PetitionDetailsDialogComponent } from '../../shared/petition-details-dialog/petition-details-dialog.component';
 
 @Component({
   selector: 'app-view-petitions-page',
@@ -22,23 +25,91 @@ export class ViewPetitionsPageComponent implements OnInit {
   size = 16;
   hasNext = false;
 
-  constructor(private petitionService: PetitionService, private toastr: ToastrService) {}
+  private openedForId: number | null = null;
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private dialog: MatDialog,
+    private petitionService: PetitionService, 
+    private toastr: ToastrService) {}
 
   ngOnInit(): void {
     this.applyCategories();
     this.loadPetitions();
+
+    this.route.queryParamMap.subscribe(q => {
+      const openParam = q.get('open');
+      if(!openParam) return;
+
+      const id = Number(openParam);
+      if(!id) return;
+
+      this.openDialogFromQuery(id);
+    });
+  }
+
+  openDialogFromQuery(id: number) {
+    //prevent opening dialog more times at once
+    if(this.openedForId === id) return;
+    this.openedForId = id;
+
+    this.petitionService.getPetitionDetails(id).subscribe({
+    next: (petition) => {
+      this.petitionService.getPetitionSignatures(id).subscribe({
+        next: () => {
+          const ref = this.dialog.open(PetitionDetailsDialogComponent, {
+            minWidth: '80vw',
+            maxHeight: '90vh',
+            autoFocus: false,
+            restoreFocus: false,
+            data: {
+              id: petition.id,
+              title: petition.title,
+              img: '/img/implicit_petition_picture.jpg',
+              category: petition.category,
+              count: petition.currentSignatures,
+              goal: petition.goal,
+              description: petition.description,
+              expirationDate: petition.expirationDate,
+              creator: petition.creatorName ?? 'Unknown',
+              creationDate: petition.creationDate,
+            },
+          });
+
+          // go back to /petitions when closing popup
+          ref.afterClosed().subscribe(() => {
+            this.openedForId = null;
+
+            //stay on page /petitions, but remove open query param
+            this.router.navigate([],
+              { relativeTo: this.route,
+                queryParams: { open: null },
+                queryParamsHandling: 'merge',
+                replaceUrl: true,
+              });
+          });
+        },
+        error: () => this.toastr.error('Error getting petition details.'),
+      });
+    },
+    error: () => {
+      this.toastr.error('Petition not found.');
+      this.router.navigate(['/petitions'], { replaceUrl: true });
+      },
+    });
   }
 
   selectedCategoriesControl = new FormControl<string[]>([], { nonNullable: true });
 
-  private applyCategories() {
+  applyCategories() {
     this.selectedCategoriesControl.valueChanges.subscribe(() => {
       this.page = 0;
       this.loadPetitions();
     });
   }
 
-    loadPetitions() {
+  loadPetitions() {
     const categories = this.selectedCategoriesControl.value;
 
     this.petitionService.getAllPetitions({
