@@ -22,7 +22,10 @@ import { UserDashboardPageComponent } from './core/user-dashboard-page/user-dash
   imports: [
     BrowserModule,
     CoreModule,
-    RouterModule.forRoot(routes),
+    RouterModule.forRoot(routes, {
+      scrollPositionRestoration: 'top',
+      anchorScrolling: 'enabled'
+    }),
     FormsModule,
     MatIconModule,
     BrowserAnimationsModule,

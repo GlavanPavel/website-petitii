@@ -1,9 +1,6 @@
 import { Component } from '@angular/core';
-import { RouterOutlet, RouterLinkActive } from '@angular/router';
 import { AuthService, UserPayload } from './services/auth.service';
 import { Observable } from 'rxjs';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',

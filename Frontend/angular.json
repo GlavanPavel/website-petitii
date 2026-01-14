@@ -53,6 +53,25 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "extension": {
+              "outputPath": "dist/extension",
+              "browser": "src/main.extension.ts",
+              "index": {
+                "input": "src/index.extension.html",
+                "output": "index.html"
+              },
+              "assets": [
+                { "glob": "**/*", "input": "public" },
+                { "glob": "**/*", "input": "src/assets/extension", "output": "/" }
+              ],
+              "optimization": {
+                "scripts": false,
+                "styles": false,
+                "fonts": false
+              },
+              "sourceMap": false,
+              "extractLicenses": false
             }
           },
           "defaultConfiguration": "production"

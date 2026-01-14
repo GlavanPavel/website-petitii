@@ -16,6 +16,7 @@ export const routes: Routes = [
   { path: 'petitions', component: ViewPetitionsPageComponent },
   { path: 'about-us', component: AboutUsPageComponent },
   { path: 'login', component: LoginPageComponent },
+  
 
   // rute protejate
   {
