@@ -1,0 +1,31 @@
+const API_URL = "http://localhost:8079/api/petitions/petition-of-the-day";
+const CACHE_KEY = "petitionOfTheDay";
+
+async function fetchAndCache() {
+  const res = await fetch(API_URL);
+
+  //no content
+  if (res.status === 204) {
+    await chrome.storage.local.set({ [CACHE_KEY]: null, updatedAt: Date.now() });
+    return;
+  }
+
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  //there is a petition of the day
+  const data = await res.json();
+  await chrome.storage.local.set({ [CACHE_KEY]: data, updatedAt: Date.now() });
+}
+
+//on install or update extension
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.alarms.create("refreshPetition", { periodInMinutes: 5 });
+  fetchAndCache().catch();
+});
+
+//every 5 minutes
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === "refreshPetition") {
+    fetchAndCache().catch();
+  }
+});

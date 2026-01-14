@@ -47,12 +47,12 @@ export class PetitionDetailsDialogComponent implements OnInit {
       if (basicUser && basicUser.id) {
 
         //pentru ca in jwt nu avem telefonul apelam metoda getUserById sa luam 
-        //obiect UserResponse care contine UserDetails care contine telefonul.
+        //UserResponse care contine UserDetails care contine telefonul.
 
         this.petitionService.getUserById(basicUser.id).subscribe({
           next: (response: UserResponse) => {
             this.fullUserData = response;
-            console.log("Date profil încărcate:", this.fullUserData);
+            console.log("Date profil încarcate:", this.fullUserData);
           },
           error: (err) => {
             console.error("Eroare la preluarea telefonului din DB:", err);
