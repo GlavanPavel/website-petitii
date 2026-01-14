@@ -8,7 +8,6 @@ import {
 import { CommonModule } from '@angular/common';
 import { PetitionState } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-petition-page',
@@ -22,8 +21,7 @@ export class CreatePetitionPageComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private petitionService: PetitionService,
-    private router: Router
+    private petitionService: PetitionService
   ) {}
 
   ngOnInit(): void {
