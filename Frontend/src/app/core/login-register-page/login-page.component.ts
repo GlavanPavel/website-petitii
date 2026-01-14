@@ -5,6 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { LoginRequest, RegisterRequest } from '../../services/models/auth.model';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { UserActivityService } from '../../services/user_activity.service';
 
 
 @Component({
@@ -20,6 +21,9 @@ export class LoginPageComponent {
 
   modCurent = 'login'; // 'login' sau 'register'
 
+  isVerificationStep = false; 
+  verificationCode = '';
+
   loginData: LoginRequest = {
     email: '',
     password: ''
@@ -33,12 +37,17 @@ export class LoginPageComponent {
     telephone: ''
   };
 
-  constructor(private authService: AuthService, private router: Router,
+  constructor(
+    private authService: AuthService, 
+    private userActivityService: UserActivityService,
+    private router: Router,
     private tostr: ToastrService
   ) {}
 
   schimbaModul(modNou: string){
     this.modCurent = modNou;
+    this.isVerificationStep = false; 
+    this.verificationCode = '';
   }
 
 
@@ -51,7 +60,11 @@ export class LoginPageComponent {
       this.handleLogin();
     }
     else{
-      this.handleRegister();
+      if (this.isVerificationStep) {
+        this.verifyAndRegister();
+      } else {
+        this.initiateRegistration();
+      }
     }
   }
 
@@ -69,6 +82,44 @@ export class LoginPageComponent {
     });
   }
 
+  private initiateRegistration() {
+    if (!this.registerData.email || !this.registerData.password) {
+      this.tostr.error('Please fill in all required fields first.');
+      return;
+    }
+
+    console.log('Sending verification code to:', this.registerData.email);
+    
+    this.userActivityService.generateConfirmationCode(this.registerData.email).subscribe({
+      next: () => {
+        this.tostr.info('Verification code sent to your email.');
+        this.isVerificationStep = true;
+      },
+      error: (err) => {
+        console.error('Error sending code:', err);
+        this.tostr.error('Could not send verification email. Try again.');
+      }
+    });
+  }
+
+  private verifyAndRegister() {
+    if (!this.verificationCode) {
+      this.tostr.error('Please enter the verification code.');
+      return;
+    }
+
+    this.userActivityService.verifyConfirmationCode(this.registerData.email, this.verificationCode).subscribe({
+      next: (res) => {
+        console.log('Cod validat:', res);
+        this.handleRegister();
+      },
+      error: (err) => {
+        console.error('Cod invalid:', err);
+        this.tostr.error('Invalid or expired verification code.');
+      }
+    });
+  }
+
   private handleRegister() {
     this.authService.register(this.registerData).subscribe({
       next: (response) => {
@@ -79,7 +130,8 @@ export class LoginPageComponent {
       error: (err: any) => {
         
         console.error('Eroare la inregistrare', err);
-        this.tostr.error('Inregistration Error');
+        this.tostr.error('Registration Error');
+        this.isVerificationStep = false; 
 
       }
     });

@@ -25,7 +25,7 @@ export class PetitionService {
   constructor(private http: HttpClient) {}
 
   // GET /api/petitions
-  getAllPetitions(filters?: {
+  getAllApprovedPetitions(filters?: {
     keyword?: string;
     categories?: string[];
     orderBy?: string;
@@ -51,6 +51,15 @@ export class PetitionService {
       params = params.append('size', filters.size.toString());
 
     return this.http.get<Page<PetitionResponse>>(this.apiUrl, { params });
+  }
+
+  // GET /api/petitions/all
+  getAllPetitions(filters?: { page?: number; size?: number }): Observable<Page<PetitionResponse>> {
+    let params = new HttpParams();
+    if (filters?.page !== undefined) params = params.append('page', filters.page.toString());
+    if (filters?.size !== undefined) params = params.append('size', filters.size.toString());
+
+    return this.http.get<Page<PetitionResponse>>(`${this.apiUrl}/all`, { params });
   }
 
   // GET /api/petitions/{id}/details

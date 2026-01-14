@@ -51,7 +51,8 @@ public class PetitionService {
         this.petitionMapper = petitionMapper;
     }
 
-    public Page<PetitionResponse> getAllPetitions(String keyword, List<String> categories, String orderBy, int page, int size) {
+
+    public Page<PetitionResponse> getAllApprovedPetitions(String keyword, List<String> categories, String orderBy, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
 
         if(keyword != null && keyword.isBlank())
@@ -72,15 +73,15 @@ public class PetitionService {
 
         if("trending".equalsIgnoreCase(orderBy)) {
             return petitionRepository
-                    .findFilteredTrending(keyword, categories, thirtyDaysAgoDate, pageable)
+                    .findFilteredTrending(keyword, categories, thirtyDaysAgoDate, PetitionState.APPROVED, pageable)
                     .map(petitionMapper::toPetitionResponse);
         } else if ("neargoal".equalsIgnoreCase(orderBy)) {
             return petitionRepository
-                    .findFilteredNearGoal(keyword, categories, thirtyDaysAgoDate, pageable)
+                    .findFilteredNearGoal(keyword, categories, thirtyDaysAgoDate, PetitionState.APPROVED, pageable)
                     .map(petitionMapper::toPetitionResponse);
         } else if ("leastsigned".equalsIgnoreCase(orderBy)) {
             return petitionRepository
-                    .findFilteredLeastSigned(keyword, categories, thirtyDaysAgoDate, pageable)
+                    .findFilteredLeastSigned(keyword, categories, thirtyDaysAgoDate, PetitionState.APPROVED, pageable)
                     .map(petitionMapper::toPetitionResponse);
         } else if ("recentlyadded".equalsIgnoreCase(orderBy)) {
             pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("creation_date"), Sort.Order.asc("id")));
@@ -90,12 +91,17 @@ public class PetitionService {
 
         }
 
-        return petitionRepository.findFiltered(keyword, categories, thirtyDaysAgoDate, pageable)
+        return petitionRepository.findFiltered(keyword, categories, thirtyDaysAgoDate, PetitionState.APPROVED, pageable)
                 .map(petitionMapper::toPetitionResponse);
     }
 
+    public Page<PetitionResponse> getAllPetitions(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("creation_date").descending());
+        return petitionRepository.findAllWithCreators(pageable)
+                .map(petitionMapper::toPetitionResponse);
+    }
 
-    public PetitionResponse getPetitionById(Integer id) {
+        public PetitionResponse getPetitionById(Integer id) {
         AddedPetition petition = petitionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Petition not found with id: " + id));
         return petitionMapper.toPetitionResponse(petition);
