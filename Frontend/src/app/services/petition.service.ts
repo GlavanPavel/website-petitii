@@ -84,8 +84,10 @@ export class PetitionService {
   submitFeedback(
     id: number,
     feedback: PetitionFeedbackRequest
-  ): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/${id}/feedback`, feedback);
+  ): Observable<string> {
+    return this.http.post(`${this.apiUrl}/${id}/feedback`, feedback, {
+      responseType: 'text'
+    });
   }
 
   // PUT /api/petitions/{id}
