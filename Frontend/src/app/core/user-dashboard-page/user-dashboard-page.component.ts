@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { AuthService, UserPayload } from '../../services/auth.service';
 import { PetitionService } from '../../services/petition.service';
 import { PetitionResponse } from '../../services/models/petition.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-dashboard-page',
@@ -28,7 +29,8 @@ export class UserDashboardPageComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private petitionService: PetitionService
+    private petitionService: PetitionService,
+    private router: Router
   ) {
     this.currentUser$ = this.authService.currentUser$;
   }
@@ -95,6 +97,12 @@ export class UserDashboardPageComponent implements OnInit {
     } else {
       this.expandedPetitionId = id;
     }
+  }
+
+  editRejectedPetition(petition: any) {
+    this.router.navigate(['/create-petition'], {
+      state: { petitionData: petition },
+    });
   }
 
   getProgress(current: number, goal: number): number {

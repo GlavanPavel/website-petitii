@@ -225,6 +225,18 @@
                           {{ petition.expirationDate | date : "mediumDate" }}
                         </div>
                       </div>
+
+                      <div
+                        class="action-footer"
+                        *ngIf="petition.state === 'REJECTED'"
+                      >
+                        <button
+                          class="btn-edit-rejected"
+                          (click)="editRejectedPetition(petition)"
+                        >
+                          Edit & Resubmit
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>

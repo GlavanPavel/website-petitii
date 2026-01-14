@@ -8,6 +8,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { PetitionState } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-petition-page',
@@ -21,7 +22,8 @@ export class CreatePetitionPageComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private petitionService: PetitionService
+    private petitionService: PetitionService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -31,6 +33,26 @@ export class CreatePetitionPageComponent implements OnInit {
       description: ['', [Validators.required, Validators.minLength(20)]],
       goal: [100, [Validators.required, Validators.min(1)]],
       expirationDate: ['', Validators.required],
+    });
+    const state = history.state;
+    if (state && state.petitionData) {
+      this.populateForm(state.petitionData);
+    }
+  }
+
+  populateForm(data: any) {
+    let formattedDate = '';
+    if (data.expirationDate) {
+      const dateObj = new Date(data.expirationDate);
+      formattedDate = dateObj.toISOString().split('T')[0];
+    }
+
+    this.petitionForm.patchValue({
+      title: data.title,
+      category: data.category,
+      description: data.description,
+      goal: data.goal,
+      expirationDate: formattedDate,
     });
   }
 
