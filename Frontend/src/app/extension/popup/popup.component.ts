@@ -16,6 +16,8 @@ export class PopupComponent implements OnInit, OnDestroy {
   petition: any = null;
   lastUpdated: number | null = null;
 
+  readonly API_URL = 'http://localhost:8079';
+
   private onChangedHandler: ((changes: any, areName: string) => void) | null = null;
 
   constructor(private zone: NgZone) {}

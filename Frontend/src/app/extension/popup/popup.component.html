@@ -1,7 +1,10 @@
 <div class="popup">
   <h1 *ngIf="petition; else empty">{{ petition.title }}</h1>
   <br>
-  <img *ngIf="petition" src= "/img/implicit_petition_picture.jpg" alt="petition">
+  <img *ngIf="petition" 
+       [src]="petition.imageUrl ? API_URL + petition.imageUrl : '/img/implicit_petition_picture.jpg'" 
+       alt="petition image"
+  > 
 
   <ng-template #empty>
     <p>No petition today.</p>
