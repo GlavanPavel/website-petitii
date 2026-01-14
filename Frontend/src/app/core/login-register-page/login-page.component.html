@@ -1,38 +1,76 @@
-<div class="main-container" [class.right-panel-active]="modCurent === 'register'">
-  
-    <div class="form-container sign-up-container">
-        <form (submit)="submitFormular()">
-            <h1>Sign up</h1>
-            <input type="email" [(ngModel)]="registerData.email" name="registerEmail" placeholder="Email">
-            <input type="password" [(ngModel)]="registerData.password" name="registerParola" placeholder="Parolă">
-            <input type="text" [(ngModel)]="registerData.lastName" name="registerLastName" placeholder="First Name">
-            <input type="text" [(ngModel)]="registerData.firstName" name="registerFirstName" placeholder="Last Name">
-            <input type="tel" [(ngModel)]="registerData.telephone" name="registerTelephone" placeholder="Phone">
-            <button type="submit">Create Account</button>
-        </form>
-    </div>
+<div
+  class="main-container"
+  [class.right-panel-active]="modCurent === 'register'"
+>
+  <div class="form-container sign-up-container">
+    <form (submit)="submitFormular()">
+      <h1>Sign up</h1>
+      <input
+        type="email"
+        [(ngModel)]="registerData.email"
+        name="registerEmail"
+        placeholder="Email"
+      />
+      <input
+        type="password"
+        [(ngModel)]="registerData.password"
+        name="registerParola"
+        placeholder="Parolă"
+      />
+      <input
+        type="text"
+        [(ngModel)]="registerData.lastName"
+        name="registerLastName"
+        placeholder="First Name"
+      />
+      <input
+        type="text"
+        [(ngModel)]="registerData.firstName"
+        name="registerFirstName"
+        placeholder="Last Name"
+      />
+      <input
+        type="tel"
+        [(ngModel)]="registerData.telephone"
+        name="registerTelephone"
+        placeholder="Phone"
+      />
 
-    <div class="form-container sign-in-container">
-        <form (submit)="submitFormular()">
-            <h1>Sign in</h1>
-            <input type="email" [(ngModel)]="loginData.email" name="loginEmail" placeholder="Email">
-            <input type="password" [(ngModel)]="loginData.password" name="loginParola" placeholder="Password">
-            <button type="submit">Login</button>
-        </form>
-    </div>
+      <button type="submit">Create Account</button>
+    </form>
+  </div>
 
-    <div class="overlay-container">
-        <div class="overlay">
-            
-            <div class="overlay-panel overlay-left">
-                <button class="ghost" (click)="schimbaModul('login')">Login</button>
-            </div>
-            
-            <div class="overlay-panel overlay-right">
-                
-                <button class="ghost" (click)="schimbaModul('register')">Create Account</button>
-            </div>
-            
-        </div>
+  <div class="form-container sign-in-container">
+    <form (submit)="submitFormular()">
+      <h1>Sign in</h1>
+      <input
+        type="email"
+        [(ngModel)]="loginData.email"
+        name="loginEmail"
+        placeholder="Email"
+      />
+      <input
+        type="password"
+        [(ngModel)]="loginData.password"
+        name="loginParola"
+        placeholder="Password"
+      />
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <div class="overlay-container">
+    <div class="overlay">
+      <div class="overlay-panel overlay-left">
+        <button class="ghost" (click)="schimbaModul('login')">Login</button>
+      </div>
+
+      <div class="overlay-panel overlay-right">
+        <button class="ghost" (click)="schimbaModul('register')">
+          Create Account
+        </button>
+      </div>
     </div>
+  </div>
 </div>

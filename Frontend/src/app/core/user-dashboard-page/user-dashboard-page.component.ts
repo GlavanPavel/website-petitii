@@ -21,7 +21,8 @@ export class UserDashboardPageComponent implements OnInit {
   createdPercent: number = 0;
 
   isLoadingActivity: boolean = false;
-  activeTab: 'signed' | 'created' = 'signed';
+
+  activeTab: 'signed' | 'pending' | 'approved' | 'rejected' = 'signed';
 
   expandedPetitionId: number | null = null;
 
@@ -78,10 +79,14 @@ export class UserDashboardPageComponent implements OnInit {
       this.createdPercent = 0;
     }
   }
-
-  setActiveTab(tab: 'signed' | 'created') {
+  setActiveTab(tab: 'signed' | 'pending' | 'approved' | 'rejected') {
     this.activeTab = tab;
     this.expandedPetitionId = null;
+  }
+  get filteredCreatedPetitions(): PetitionResponse[] {
+    if (this.activeTab === 'signed') return [];
+    const targetStatus = this.activeTab.toUpperCase();
+    return this.createdPetitions.filter((p) => p.state === targetStatus);
   }
 
   toggleDetails(id: number) {
