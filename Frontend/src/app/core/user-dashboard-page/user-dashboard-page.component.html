@@ -198,6 +198,19 @@
                       *ngIf="expandedPetitionId === petition.id"
                       class="petition-details created-details-border"
                     >
+                      <div
+                        *ngIf="
+                          petition.state === 'REJECTED' && petition.feedback
+                        "
+                        class="feedback-alert"
+                      >
+                        <div class="feedback-header">
+                          <strong>Petition Rejected(Admin Feedback):</strong>
+                        </div>
+                        <p class="feedback-text">
+                          {{ petition.feedback }}
+                        </p>
+                      </div>
                       <p class="detail-description">
                         {{ petition.description }}
                       </p>
