@@ -46,4 +46,6 @@ public class AddedPetition {
     private Integer count = 0;
 
     private String feedback;
+
+    private String imageUrl;
 }

@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -92,5 +93,14 @@ public class PetitionController {
     public ResponseEntity<String> deletePetition(@PathVariable Integer id) {
         petitionService.deletePetition(id);
         return ResponseEntity.ok("Petition deleted successfully");
+    }
+
+    @PostMapping("/{id}/image")
+    public ResponseEntity<String> uploadImage(
+            @PathVariable Integer id,
+            @RequestParam("file") MultipartFile file
+    ) {
+        petitionService.uploadImage(id, file);
+        return ResponseEntity.ok("Image uploaded successfully");
     }
 }

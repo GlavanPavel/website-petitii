@@ -17,11 +17,18 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -243,5 +250,35 @@ public class PetitionService {
             }
         }
         return null; // e guest user
+    }
+
+    private final String UPLOAD_DIR = "uploads/petitions/";
+
+    @Transactional
+    public void uploadImage(Integer petitionId, MultipartFile file) {
+        try {
+            AddedPetition petition = petitionRepository.findById(petitionId)
+                    .orElseThrow(() -> new RuntimeException("Petition not found"));
+
+            Path uploadPath = Paths.get(UPLOAD_DIR);
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+
+            // genereaza un nume unic
+            String originalName = file.getOriginalFilename();
+            String extension = originalName.substring(originalName.lastIndexOf("."));
+            String fileName = UUID.randomUUID().toString() + extension;
+
+            Path filePath = uploadPath.resolve(fileName);
+            Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+            // salveaza path-ul in bd
+            petition.setImageUrl("/uploads/petitions/" + fileName);
+            petitionRepository.save(petition);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Could not store file", e);
+        }
     }
 }

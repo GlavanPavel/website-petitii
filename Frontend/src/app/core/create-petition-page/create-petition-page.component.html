@@ -37,11 +37,28 @@
         <textarea formControlName="description" rows="5" placeholder="Description..."></textarea>
       </div>
 
+      <div class="form-group">
+        <label>Petition Image (Optional)</label>
+        
+        <input 
+          type="file" 
+          (change)="onFileSelected($event)" 
+          accept="image/*" 
+          class="file-input"
+        >
+
+        <div *ngIf="previewUrl" class="image-preview-container">
+          <img [src]="previewUrl" alt="Petition Preview" class="preview-img">
+          <button type="button" (click)="clearImage()" class="btn-clear">Remove Image</button>
+        </div>
+      </div>
+
       <div class="btnAction">
-        <button type="submit" [disabled]="petitionForm.invalid" class="btn-submit">
+        <button type="submit" [disabled]="petitionForm.invalid || !selectedFile" class="btn-submit">
             Send Petition
         </button>
       </div>
+
     </form>
   </div>
 </div>

@@ -46,6 +46,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/**")
                         .permitAll()
 
+                        .requestMatchers("/uploads/**").permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess

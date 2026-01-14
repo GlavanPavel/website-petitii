@@ -123,4 +123,13 @@ export class PetitionService {
    return this.http.get<UserResponse>(`${this.userAccountApiUrl}/${id}`); 
   }
 
+  // POST /api/petitions/{id}/image
+  uploadImage(petitionId: number, file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('file', file); 
+
+    return this.http.post(`${this.apiUrl}/${petitionId}/image`, formData, {
+      responseType: 'text'
+    });
+  }
 }

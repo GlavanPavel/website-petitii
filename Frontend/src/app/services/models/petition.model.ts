@@ -17,6 +17,7 @@ export interface PetitionResponse {
   expirationDate: Date;
   creatorName: string;
   feedback?: string;
+  imageUrl?: string | null;
 }
 
 export interface PetitionCreateRequest {

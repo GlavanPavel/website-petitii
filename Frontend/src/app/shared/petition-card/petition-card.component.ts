@@ -28,7 +28,7 @@ export class PetitionCardComponent {
           data: {
             id: this.petition.id,
             title: this.petition.title,
-            img: '/img/implicit_petition_picture.jpg',
+            img: this.petition.imageUrl ? this.petition.imageUrl : '/img/implicit_petition_picture.jpg',
             category: this.petition.category,
             count: this.petition.currentSignatures,
             goal: this.petition.goal,
