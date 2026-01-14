@@ -14,6 +14,8 @@ import { FormsModule } from '@angular/forms';
 export class AppComponent {
   title = 'Frontend';
 
+  isDesktop = window.navigator.userAgent.toLowerCase().includes('electron');
+
   currentUser$: Observable<UserPayload | null>;
 
   showUserDetails: boolean = false;

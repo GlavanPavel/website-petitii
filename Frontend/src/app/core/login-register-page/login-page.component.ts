@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { LoginRequest, RegisterRequest } from '../../services/models/auth.model';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -32,10 +33,17 @@ export class LoginPageComponent {
     telephone: ''
   };
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router,
+    private tostr: ToastrService
+  ) {}
 
   schimbaModul(modNou: string){
     this.modCurent = modNou;
+  }
+
+
+  private isElectron(): boolean{
+    return window.navigator.userAgent.toLowerCase().includes('electron');
   }
 
   submitFormular(){
@@ -50,10 +58,12 @@ export class LoginPageComponent {
   private handleLogin() {
     this.authService.login(this.loginData).subscribe({
       next: (token) => {
+
         console.log('Login reusit', token);
         this.router.navigate(['/']); 
       },
       error: (err) => {
+        this.tostr.error('Wrong email or password!');
         console.error('Login esuat', err);
       }
     });
@@ -63,10 +73,14 @@ export class LoginPageComponent {
     this.authService.register(this.registerData).subscribe({
       next: (response) => {
         console.log('Inregistrare reusita', response);
+        this.tostr.success('Your account has been created!');
         this.schimbaModul('login');
       },
       error: (err: any) => {
+        
         console.error('Eroare la inregistrare', err);
+        this.tostr.error('Inregistration Error');
+
       }
     });
   }

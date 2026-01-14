@@ -10,6 +10,8 @@ import { AuthService } from '../../services/auth.service';
 import { PetitionSignRequest } from '../../services/models/petition.model';
 import { MatDialogRef } from '@angular/material/dialog';
 import { UserResponse } from '../../services/models/user.model';
+import { ToastrService } from 'ngx-toastr';
+
 
 @Component({
   selector: 'app-petition-details-dialog',
@@ -26,7 +28,8 @@ export class PetitionDetailsDialogComponent implements OnInit {
               private formBuilder: FormBuilder,
               private petitionService: PetitionService,
               public authService: AuthService,
-              private dialogRef: MatDialogRef<PetitionDetailsDialogComponent>){}
+              private dialogRef: MatDialogRef<PetitionDetailsDialogComponent>,
+              private toastr : ToastrService){}
 
   
 
@@ -101,14 +104,18 @@ export class PetitionDetailsDialogComponent implements OnInit {
         .subscribe({
           next: (response) => {
             console.log('Succes:', response);
+            this.toastr.success('You have signed with succes this petition!');
             this.dialogRef.close(true); // sa inchida fereastra automat cand s-a semnat
           },
 
           error: (err) => {
             console.error('Eroare la trimitere:', err);
 
-            if (err.status === 400) {
-              alert('You have already signed this petition!'); 
+            if (err.status === 400 || err.status == 409) {
+              this.toastr.error('You have already signed this petition!');
+
+              this.dialogRef.close(true);
+              
             } else {
               alert('There has been an error. Try again later..');
             }

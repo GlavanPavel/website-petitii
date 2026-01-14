@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { CommonModule } from '@angular/common';
 import { PetitionState } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
+import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-petition-page',
@@ -17,7 +19,9 @@ export class CreatePetitionPageComponent implements OnInit{
   petitionForm!: FormGroup;
 
   constructor(private formBuilder: FormBuilder,
-              private petitionService: PetitionService
+              private petitionService: PetitionService,
+              private tsotr: ToastrService,
+              private router: Router
   ) {}
   
   ngOnInit(): void{
@@ -42,6 +46,9 @@ export class CreatePetitionPageComponent implements OnInit{
 
     this.petitionService.createPetition(petitionData).subscribe({
       next: (response) => {
+        this.tsotr.success('Your petition has been sent to review');
+        this.router.navigate(['/']);
+
         console.log('Petitia s-a creat cu succes!', response);
       },
 

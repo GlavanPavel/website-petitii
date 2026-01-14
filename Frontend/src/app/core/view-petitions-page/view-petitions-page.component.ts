@@ -4,6 +4,7 @@ import { PetitionService } from '../../services/petition.service';
 import { FormControl } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Page } from '../../services/models/page.model';
+import { PetitionState } from '../../services/models/petition.model';
 
 @Component({
   selector: 'app-view-petitions-page',
@@ -49,7 +50,8 @@ export class ViewPetitionsPageComponent implements OnInit {
       size: this.size
     }).subscribe({
       next: (pageData: Page<PetitionResponse>) => {
-        this.petitions = pageData.content;
+        this.petitions = pageData.content.filter
+        (p => p.state === PetitionState.APPROVED);
         
         this.hasNext = !pageData.last; 
         
