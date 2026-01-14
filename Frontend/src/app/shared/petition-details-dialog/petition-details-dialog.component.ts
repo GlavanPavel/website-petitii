@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatProgressBar } from "@angular/material/progress-bar";
-import { MatIcon } from '@angular/material/icon';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PetitionService } from '../../services/petition.service';
 import { CommonModule } from '@angular/common';
@@ -11,11 +11,12 @@ import { PetitionSignRequest } from '../../services/models/petition.model';
 import { MatDialogRef } from '@angular/material/dialog';
 import { UserResponse } from '../../services/models/user.model';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 
 @Component({
   selector: 'app-petition-details-dialog',
-  imports: [CommonModule, MatProgressBar, MatIcon, ReactiveFormsModule],
+  imports: [CommonModule, MatProgressBar, MatIconModule, ReactiveFormsModule],
   templateUrl: './petition-details-dialog.component.html',
   styleUrl: './petition-details-dialog.component.css'
 })
@@ -29,7 +30,8 @@ export class PetitionDetailsDialogComponent implements OnInit {
               private petitionService: PetitionService,
               public authService: AuthService,
               private dialogRef: MatDialogRef<PetitionDetailsDialogComponent>,
-              private toastr : ToastrService){}
+              private toastr : ToastrService,
+              private router: Router){}
 
   
 
@@ -106,6 +108,9 @@ export class PetitionDetailsDialogComponent implements OnInit {
             console.log('Succes:', response);
             this.toastr.success('You have signed with succes this petition!');
             this.dialogRef.close(true); // sa inchida fereastra automat cand s-a semnat
+            this.router.navigate(['/petitions'], {
+              queryParams: { open: this.data.id}
+            });
           },
 
           error: (err) => {
