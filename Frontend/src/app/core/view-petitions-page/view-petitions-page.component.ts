@@ -119,7 +119,7 @@ export class ViewPetitionsPageComponent implements OnInit {
   loadPetitions() {
     const categories = this.selectedCategoriesControl.value;
 
-    this.petitionService.getAllPetitions({
+    this.petitionService.getAllApprovedPetitions({
       keyword: this.keyword || undefined,
       categories: categories.length ? categories : undefined,
       orderBy: this.orderBy,

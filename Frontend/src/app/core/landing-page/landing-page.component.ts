@@ -13,6 +13,8 @@ import { ToastrService } from 'ngx-toastr';
 export class LandingPageComponent implements OnInit {
   petitions: PetitionResponse[] = [];
 
+  readonly API_URL = 'http://localhost:8079'; 
+
   activeOrder: 'recentlyadded' | 'trending' | 'neargoal' = 'recentlyadded';
 
   constructor(private petitionService: PetitionService, private toastr: ToastrService) {}
@@ -27,14 +29,19 @@ export class LandingPageComponent implements OnInit {
   }
 
   private loadPetitions(): void {
-    this.petitionService.getAllPetitions({
+    this.petitionService.getAllApprovedPetitions({
       orderBy: this.activeOrder,
       size: 8
     }).subscribe({
       next: (pageData) => {
-        this.petitions = pageData.content.filter(
-          p => p.state === 'APPROVED');
-
+        this.petitions = pageData.content
+          .filter(p => p.state === 'APPROVED')
+          .map(petition => {
+             if (petition.imageUrl) {
+               petition.imageUrl = this.API_URL + petition.imageUrl;
+             }
+             return petition;
+          });
       },
       
       error: (err) => {

@@ -20,12 +20,17 @@
             <span class="label">Full Name</span>
             <span class="value">{{ user.firstName }} {{ user.lastName }}</span>
           </div>
+
           <div class="info-card accent-green">
             <span class="label">Email</span>
             <span class="value email-value">{{ user.email }}</span>
           </div>
-        </div>
 
+          <div class="info-card accent-orange">
+            <span class="label">Phone Number</span>
+            <span class="value">{{ user.telephone || "Not set" }}</span>
+          </div>
+        </div>
         <div class="stats-section">
           <h3 class="section-title">Your Impact</h3>
           <div class="stats-grid">
@@ -198,6 +203,19 @@
                       *ngIf="expandedPetitionId === petition.id"
                       class="petition-details created-details-border"
                     >
+                      <div
+                        *ngIf="
+                          petition.state === 'REJECTED' && petition.feedback
+                        "
+                        class="feedback-alert"
+                      >
+                        <div class="feedback-header">
+                          <strong>Admin Feedback:</strong>
+                        </div>
+                        <p class="feedback-text">
+                          {{ petition.feedback }}
+                        </p>
+                      </div>
                       <p class="detail-description">
                         {{ petition.description }}
                       </p>
