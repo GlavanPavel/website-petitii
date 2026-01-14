@@ -27,6 +27,7 @@ export class ViewPetitionsPageComponent implements OnInit {
   hasNext = false;
 
   private openedForId: number | null = null;
+  readonly API_URL = 'http://localhost:8079'; 
 
   constructor(
     private route: ActivatedRoute,
@@ -59,6 +60,11 @@ export class ViewPetitionsPageComponent implements OnInit {
     next: (petition) => {
       this.petitionService.getPetitionSignatures(id).subscribe({
         next: () => {
+          let imagePath = '/img/implicit_petition_picture.jpg'; 
+          if (petition.imageUrl) {
+             imagePath = this.API_URL + petition.imageUrl;
+          }
+
           const ref = this.dialog.open(PetitionDetailsDialogComponent, {
             minWidth: '80vw',
             maxHeight: '90vh',
@@ -67,7 +73,7 @@ export class ViewPetitionsPageComponent implements OnInit {
             data: {
               id: petition.id,
               title: petition.title,
-              img: '/img/implicit_petition_picture.jpg',
+              img: imagePath,
               category: petition.category,
               count: petition.currentSignatures,
               goal: petition.goal,
@@ -122,7 +128,12 @@ export class ViewPetitionsPageComponent implements OnInit {
     }).subscribe({
       next: (pageData: Page<PetitionResponse>) => {
         this.petitions = pageData.content.filter
-        (p => p.state === PetitionState.APPROVED);
+        (p => p.state === PetitionState.APPROVED).map(petition => {
+          if (petition.imageUrl) {
+             petition.imageUrl = this.API_URL + petition.imageUrl;
+          }
+          return petition;
+        });
         
         this.hasNext = !pageData.last; 
         

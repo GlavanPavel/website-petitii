@@ -8,6 +8,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { PetitionState } from '../../services/models/petition.model';
 import { PetitionService } from '../../services/petition.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-petition-page',
@@ -18,10 +19,13 @@ import { PetitionService } from '../../services/petition.service';
 })
 export class CreatePetitionPageComponent implements OnInit {
   petitionForm!: FormGroup;
+  selectedFile: File | null = null;
+  previewUrl: string | null = null;
 
   constructor(
     private formBuilder: FormBuilder,
-    private petitionService: PetitionService
+    private petitionService: PetitionService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -54,27 +58,52 @@ export class CreatePetitionPageComponent implements OnInit {
     });
   }
 
-  onSubmit(): void {
-    if (this.petitionForm.valid) {
-      const petitionData = {
-        ...this.petitionForm.value,
-        creation_date: new Date(),
-        state: PetitionState.COMPLETED,
-        count: 0,
+  onFileSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (file) {
+      this.selectedFile = file;
+      
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.previewUrl = e.target.result;
       };
-      console.log('Trimite catre backend:', petitionData);
+      reader.readAsDataURL(file);
+    }
+  }
+
+  clearImage() {
+    this.selectedFile = null;
+    this.previewUrl = null;
+  }
+  
+  onSubmit(): void {
+    if (this.petitionForm.valid && this.selectedFile){
+      const petitionData = this.petitionForm.value;
 
       this.petitionService.createPetition(petitionData).subscribe({
         next: (response) => {
           console.log('Petitia s-a creat cu succes!', response);
+          const newPetitionId = response.id;
+
+          this.petitionService.uploadImage(newPetitionId, this.selectedFile!).subscribe({
+              next: () => {
+                this.router.navigate(['/petitions']);
+              },
+              error: (err) => {
+                console.error('Eroare imagine', err);
+                alert('Petitia a fost creata, dar imaginea a avut o eroare.');
+                this.router.navigate(['/petitions']);
+              }
+          });
         },
 
-        error: (err) => {
+        error: (err) =>{
           console.error('Eroare la creare petitiei: ', err);
           alert('Something went wrong. Try again.');
-        },
+        }
       });
-    } else {
+    }
+    else{
       alert('This petition is not valid');
     }
   }

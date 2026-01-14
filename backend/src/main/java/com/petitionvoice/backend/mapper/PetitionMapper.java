@@ -20,6 +20,7 @@ public class PetitionMapper {
         response.setCreationDate(petition.getCreation_date());
         response.setExpirationDate(petition.getExpiration_date());
         response.setFeedback(petition.getFeedback());
+        response.setImageUrl(petition.getImageUrl());
 
         if (petition.getCreator() != null) {
             String fullName = petition.getCreator().getFirst_name() + " " + petition.getCreator().getLast_name();
