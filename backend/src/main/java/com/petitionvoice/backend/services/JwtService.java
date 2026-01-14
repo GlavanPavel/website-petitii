@@ -50,7 +50,11 @@ public class JwtService {
                 extraClaims.put("firstName", user.getFirst_name());
                 extraClaims.put("lastName", user.getLast_name());
                 extraClaims.put("email", securityUser.getUsername());
-
+                if (user.getUserDetails() != null) {
+                    extraClaims.put("telephone", user.getUserDetails().getTelephone());
+                } else {
+                    extraClaims.put("telephone", "");
+                }
                 if (user.getRole() != null) {
                     extraClaims.put("role", user.getRole().name());
                 }
