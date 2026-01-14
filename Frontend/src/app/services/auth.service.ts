@@ -13,6 +13,7 @@ export interface UserPayload {
   lastName: string;
   role: string;
   exp: number;
+  telephone?: string;
 }
 
 @Injectable({
@@ -76,7 +77,7 @@ export class AuthService {
 
   updateProfile(
     id: number,
-    data: { firstName: string; lastName: string }
+    data: { firstName: string; lastName: string; telephone?: string }
   ): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/${id}`, data).pipe(
       tap(() => {
@@ -86,6 +87,7 @@ export class AuthService {
             ...currentUser,
             firstName: data.firstName,
             lastName: data.lastName,
+            telephone: data.telephone ? data.telephone : currentUser.telephone,
           };
 
           this.currentUserSubject.next(updatedUser);
@@ -136,6 +138,7 @@ export class AuthService {
   private decodeAndNotify(token: string): void {
     try {
       const decoded: any = jwtDecode(token);
+
       const user: UserPayload = {
         id: decoded.id || decoded.userId,
         sub: decoded.sub,
@@ -144,7 +147,9 @@ export class AuthService {
         lastName: decoded.lastName,
         role: decoded.role,
         exp: decoded.exp,
+        telephone: decoded.telephone,
       };
+
       localStorage.setItem(this.userKey, JSON.stringify(user));
       this.currentUserSubject.next(user);
     } catch (e) {
