@@ -17,6 +17,7 @@ export class AppComponent {
 
   showUserDetails: boolean = false;
   isEditMode: boolean = false;
+
   editFirstName: string = '';
   editLastName: string = '';
 
