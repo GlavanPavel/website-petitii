@@ -1,72 +1,82 @@
 <div class="petition-details-dialog">
-    <h1>{{ data.title }}</h1>
-    <img src="{{ data.img }}" alt="petition image">
-    <div class="category-signatures">
-        <div class="detail" id="category">
-            <p>{{ data.category.replace('_', ' ') }}</p>
-        </div>
-        <mat-progress-bar mode="determinate" value="{{data.count / data.goal * 100}}"></mat-progress-bar>
-        <div class="detail" id="signatures">
-            <p>Signatures:</p>
-            <p>{{data.count}} / {{data.goal}}</p>
-        </div>
+  <h1>{{ data.title }}</h1>
+  <img src="{{ data.img }}" alt="petition image" />
+
+  <div class="category-signatures">
+    <div class="detail" id="category">
+      <p>{{ data.category.replace("_", " ") }}</p>
     </div>
-    <div class="details-container">
-        <div>
-            <div class="detail">
-                <p>Description:</p>
-                <p id="description-content">{{ data.description }}</p>
-            </div>
-        </div>
-        <div>
-            <div class="detail">
-                <p>Petition started on:</p>
-                <p>{{ data.creationDate | date:'dd-MM-yyyy' }}</p>
-            </div>
-            <div class="detail">
-                <p>Last day to sign:</p>
-                <p>{{ data.expirationDate | date:'dd-MM-yyyy' }}</p>
-            </div>
-        
-            <div class="detail">
-                <p>Created by:</p>
-                <p>{{ data.creator }}</p>
-            </div>
-        </div>
+    <mat-progress-bar
+      mode="determinate"
+      value="{{ (data.count / data.goal) * 100 }}"
+    ></mat-progress-bar>
+    <div class="detail" id="signatures">
+      <p>Signatures:</p>
+      <p>{{ data.count }} / {{ data.goal }}</p>
     </div>
-    
-    <div class="sign-form">
+  </div>
+
+  <div class="details-container">
+    <div>
+      <div class="detail">
+        <p>Description:</p>
+        <p id="description-content">{{ data.description }}</p>
+      </div>
+    </div>
+    <div>
+      <div class="detail">
+        <p>Petition started on:</p>
+        <p>{{ data.creationDate | date : "dd-MM-yyyy" }}</p>
+      </div>
+      <div class="detail">
+        <p>Last day to sign:</p>
+        <p>{{ data.expirationDate | date : "dd-MM-yyyy" }}</p>
+      </div>
+
+      <div class="detail">
+        <p>Created by:</p>
+        <p>{{ data.creator }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sign-form">
     <form [formGroup]="signForm" (ngSubmit)="onSubmit()">
-        
-        <div *ngIf="!authService.isLoggedIn()">
-            <div>
-                <label>First Name:</label>
-                <input type="text" formControlName="firstName">
-            </div>
-            <div>
-                <label>Last Name:</label>
-                <input type="text" formControlName="lastName">
-            </div>
-            <div>
-                <label>Email:</label>
-                <input type="text" formControlName="email">
-            </div>
-            <div>
-                <label>Phone:</label>
-                <input type="text" formControlName="phone">
-            </div>
+      <div *ngIf="!authService.isLoggedIn()">
+        <div>
+          <label>First Name:</label>
+          <input type="text" formControlName="firstName" />
         </div>
-
-        <div *ngIf="authService.isLoggedIn()" class="logged-in-info">
-            <p>You will sign this petition as: 
-                <strong>{{authService.getCurrentUserValue()?.firstName}} {{authService.getCurrentUserValue()?.lastName}}</strong>
-            </p>
+        <div>
+          <label>Last Name:</label>
+          <input type="text" formControlName="lastName" />
         </div>
+        <div>
+          <label>Email:</label>
+          <input type="text" formControlName="email" />
+        </div>
+        <div>
+          <label>Phone:</label>
+          <input type="text" formControlName="phone" />
+        </div>
+      </div>
 
-        <button type="submit" [disabled]="!authService.isLoggedIn() && signForm.invalid">
-            Sign Petition
-            <mat-icon class="material-symbols-outlined">edit_note</mat-icon>
-        </button>
+      <div *ngIf="authService.isLoggedIn()" class="logged-in-info">
+        <p>
+          You will sign this petition as:
+          <strong
+            >{{ authService.getCurrentUserValue()?.firstName }}
+            {{ authService.getCurrentUserValue()?.lastName }}</strong
+          >
+        </p>
+      </div>
 
+      <button
+        type="submit"
+        [disabled]="!authService.isLoggedIn() && signForm.invalid"
+      >
+        Sign Petition
+      </button>
     </form>
+  </div>
 </div>
