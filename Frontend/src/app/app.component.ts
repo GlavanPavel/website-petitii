@@ -11,6 +11,8 @@ import { Observable } from 'rxjs';
 export class AppComponent {
   title = 'Frontend';
 
+  isDesktop = window.navigator.userAgent.toLowerCase().includes('electron');
+
   currentUser$: Observable<UserPayload | null>;
 
   showUserDetails: boolean = false;
