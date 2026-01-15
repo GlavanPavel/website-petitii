@@ -17,7 +17,7 @@ import { UserActivityService } from '../../services/user_activity.service';
 @Component({
   selector: 'app-petition-details-dialog',
   standalone: true,
-  imports: [CommonModule, MatProgressBar, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, MatProgressBar, ReactiveFormsModule, FormsModule, MatIconModule],
   templateUrl: './petition-details-dialog.component.html',
   styleUrl: './petition-details-dialog.component.css'
 })
