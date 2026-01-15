@@ -22,6 +22,8 @@ export class AdminDashboardComponent implements OnInit {
   showModal = false;
   adminFeedback: { [key: number]: string } = {};
 
+  readonly API_URL = 'http://localhost:8079'; 
+
   constructor(private petitionService: PetitionService) {}
 
   ngOnInit(): void {

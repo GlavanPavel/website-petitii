@@ -50,6 +50,11 @@
       </div>
       
       <div class="modal-body" *ngIf="selectedPetition">
+        <p class="title-details"><td><strong>{{ selectedPetition.title }}</strong></td></p>
+        <img
+          [src]="selectedPetition.imageUrl ? API_URL + selectedPetition.imageUrl : '/img/implicit_petition_picture.jpg'" 
+          alt="petition image"
+        >
         <p><strong>Category:</strong> {{ selectedPetition.category }}</p>
         <p><strong>Description:</strong></p>
         <div class="description-box">{{ selectedPetition.description }}</div>

@@ -167,3 +167,13 @@ textarea {
   border-radius: 6px;
   cursor: pointer;
 }
+
+img {
+  max-width: 100%;
+}
+
+.title-details {
+  font-size: 1.2em;
+  color: var(--important-text-color);
+  justify-self: center;
+}

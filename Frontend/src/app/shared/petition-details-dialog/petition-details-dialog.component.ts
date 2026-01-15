@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatProgressBar } from "@angular/material/progress-bar";
-import { MatIcon } from '@angular/material/icon';
-import { FormBuilder, FormGroup, ReactiveFormsModule, FormsModule, Validators } from '@angular/forms';
+import {  MatIconModule } from '@angular/material/icon';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PetitionService } from '../../services/petition.service';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
@@ -11,13 +11,13 @@ import { PetitionSignRequest } from '../../services/models/petition.model';
 import { MatDialogRef } from '@angular/material/dialog';
 import { UserResponse } from '../../services/models/user.model';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 import { UserActivityService } from '../../services/user_activity.service';
-
 
 @Component({
   selector: 'app-petition-details-dialog',
   standalone: true,
-  imports: [CommonModule, MatProgressBar, MatIcon, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, MatProgressBar, ReactiveFormsModule, FormsModule, MatIconModule],
   templateUrl: './petition-details-dialog.component.html',
   styleUrl: './petition-details-dialog.component.css'
 })
@@ -35,7 +35,8 @@ export class PetitionDetailsDialogComponent implements OnInit {
               private userActivityService: UserActivityService,
               public authService: AuthService,
               private dialogRef: MatDialogRef<PetitionDetailsDialogComponent>,
-              private toastr : ToastrService){}
+              private toastr : ToastrService,
+              private router: Router){}
 
   
 
@@ -150,7 +151,10 @@ export class PetitionDetailsDialogComponent implements OnInit {
           next: (response) => {
             console.log('Succes:', response);
             this.toastr.success('You have signed with succes this petition!');
-            this.dialogRef.close(true);
+            this.dialogRef.close(true); // sa inchida fereastra automat cand s-a semnat
+            this.router.navigate(['/petitions'], {
+              queryParams: { open: this.data.id}
+            });
           },
           error: (err) => {
             console.error('Eroare la trimitere:', err);
