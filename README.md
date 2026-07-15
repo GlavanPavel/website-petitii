@@ -1,6 +1,6 @@
 # proiect-paw-4fun
 
-PetitionVoice — an online petition platform. Users can browse, sign, and submit petitions; admins review and approve submissions. Backend built with Spring Boot, frontend with Angular.
+PetitionVoice is an online petition platform. Users can browse, sign, and submit petitions; admins review and approve submissions. Backend built with Spring Boot, frontend with Angular.
 
 ADD
 https://docs.google.com/document/d/1oqX-564myO8RbP9N_p4xLue_TlaIuQNrDHEQfdl7S24/edit?tab=t.0
